@@ -66,6 +66,18 @@ export const tools: Tool[] = [
     component: lazy(() => import('../tools/work-calendar/WorkCalendarPage')),
     publishedAt: '2026-11-30',
   },
+  {
+    id: 'group-maker',
+    title: '班分け・ランダムグループ分け＆Excel出力ツール',
+    description:
+      '名簿をコピペするだけでランダムに班分け。班の数・1班の人数を指定でき、男女や部署などの属性を均等に配分。NGペア指定、手動入れ替え、リーダー選出、Excel・テキスト・印刷に対応。名簿はサーバーに送信されません。',
+    category: 'event',
+    path: '/tools/group-maker',
+    icon: '👥',
+    tags: ['班分け', 'グループ分け', 'チーム分け', 'ランダム', 'シャッフル', '研修', 'ワークショップ', '名簿', 'Excel'],
+    component: lazy(() => import('../tools/group-maker/GroupMakerPage')),
+    publishedAt: '2026-11-30',
+  },
 ]
 
 export function getCategoryLabel(id: CategoryId): string {
