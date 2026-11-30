@@ -1,0 +1,73 @@
+import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
+
+/** カテゴリ定義。ここに追加するとトップページのフィルタボタンが自動で増える */
+export const categories = [
+  { id: 'event', label: 'イベント・施設', icon: '🎪' },
+  { id: 'business', label: '事務・ビジネス', icon: '💼' },
+  { id: 'life', label: '暮らし', icon: '🏠' },
+  { id: 'hobby', label: '趣味', icon: '🎨' },
+] as const
+
+export type CategoryId = (typeof categories)[number]['id']
+
+export interface Tool {
+  /** 一意なID（ディレクトリ名と揃える） */
+  id: string
+  title: string
+  /** カード・meta description に使う短い説明 */
+  description: string
+  category: CategoryId
+  /** ルーティングパス（/tools/<id> を推奨） */
+  path: string
+  /** カードに表示する絵文字アイコン */
+  icon: string
+  /** 検索用タグ */
+  tags: string[]
+  /** ツール本体（遅延読込）。App.tsx でルートが自動生成される */
+  component: LazyExoticComponent<ComponentType>
+  /** 公開日（YYYY-MM-DD）。新着表示などに利用 */
+  publishedAt?: string
+}
+
+export const tools: Tool[] = [
+  {
+    id: 'venue-layout',
+    title: '会場レイアウト＆収容人数シミュレーター',
+    description:
+      '部屋の広さと机のサイズから、スクール形式・ロの字・島型・シアター形式の最大収容人数と必要な机・椅子の数を計算し、レイアウト図を作成します。',
+    category: 'event',
+    path: '/tools/venue-layout',
+    icon: '🪑',
+    tags: ['会議室', 'セミナー', '収容人数', '座席配置', '長机', 'レイアウト'],
+    component: lazy(() => import('../tools/venue-layout/VenueLayoutPage')),
+    publishedAt: '2026-11-30',
+  },
+  {
+    id: 'business-days',
+    title: '営業日・締切逆算計算機（日本の祝日対応）',
+    description:
+      '基準日から「◯営業日後・◯営業日前」の日付や、期間内の営業日数を日本の祝日・振替休日に対応して計算。定休曜日・年末年始・夏季休暇・初日算入の設定やカレンダー表示、結果コピーに対応。',
+    category: 'business',
+    path: '/tools/business-days',
+    icon: '📅',
+    tags: ['営業日', '祝日', '締切', '納期', '期限', '逆算', '何日後', '土日祝'],
+    component: lazy(() => import('../tools/business-days/BusinessDaysPage')),
+    publishedAt: '2026-11-30',
+  },
+  {
+    id: 'work-calendar',
+    title: '年間勤務カレンダー作成＆Excel出力ツール',
+    description:
+      '日本の祝日対応の年度勤務カレンダーを作成し、色分け・数式・印刷設定つきのExcel（A4縦1枚）でダウンロード。法定休日・法定外休日の設定、年間就業日数・1ヶ月平均所定労働日数・時間を自動計算。',
+    category: 'business',
+    path: '/tools/work-calendar',
+    icon: '🗓️',
+    tags: ['勤務カレンダー', '年間カレンダー', '就業日数', '所定労働時間', '法定休日', 'Excel', '会社カレンダー', '年間休日'],
+    component: lazy(() => import('../tools/work-calendar/WorkCalendarPage')),
+    publishedAt: '2026-11-30',
+  },
+]
+
+export function getCategoryLabel(id: CategoryId): string {
+  return categories.find((c) => c.id === id)?.label ?? id
+}
