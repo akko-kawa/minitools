@@ -90,6 +90,18 @@ export const tools: Tool[] = [
     component: lazy(() => import('../tools/wareki-age/WarekiAgePage')),
     publishedAt: '2026-11-30',
   },
+  {
+    id: 'timetable',
+    title: 'イベント・会議のタイムテーブル（進行表）作成＆Excel出力ツール',
+    description:
+      '所要時間を入れるだけで開始・終了時刻を自動計算する進行表作成ツール。目標終了時刻との差を表示、並べ替えで自動再計算。時刻が数式で連動するExcel出力、テキストコピー、印刷に対応。',
+    category: 'event',
+    path: '/tools/timetable',
+    icon: '⏱️',
+    tags: ['タイムテーブル', '進行表', '式次第', 'タイムスケジュール', '会議', '研修', 'ワークショップ', 'イベント', 'Excel'],
+    component: lazy(() => import('../tools/timetable/TimetablePage')),
+    publishedAt: '2026-11-30',
+  },
 ]
 
 export function getCategoryLabel(id: CategoryId): string {
