@@ -78,6 +78,18 @@ export const tools: Tool[] = [
     component: lazy(() => import('../tools/group-maker/GroupMakerPage')),
     publishedAt: '2026-11-30',
   },
+  {
+    id: 'wareki-age',
+    title: '和暦・西暦・年齢・卒業年度 早見表＆一括変換ツール',
+    description:
+      '生年月日から和暦・満年齢・数え年・干支・早生まれ・入学卒業年度を計算。履歴書の学歴コピー、明治〜令和の早見表、名簿の生年月日の一括変換とExcel出力に対応。データはサーバーに送信されません。',
+    category: 'business',
+    path: '/tools/wareki-age',
+    icon: '🎂',
+    tags: ['和暦', '西暦', '年齢', '早見表', '卒業年度', '入学年度', '履歴書', '学歴', '干支', '早生まれ', '生年月日', '一括変換', 'Excel'],
+    component: lazy(() => import('../tools/wareki-age/WarekiAgePage')),
+    publishedAt: '2026-11-30',
+  },
 ]
 
 export function getCategoryLabel(id: CategoryId): string {
