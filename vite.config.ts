@@ -12,7 +12,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
-      includeAssets: ['favicon.svg', 'robots.txt'],
+      includeAssets: ['favicon.svg', 'robots.txt', 'sitemap.xml'],
       manifest: {
         name: 'みんなのミニツール集',
         short_name: 'ミニツール集',
@@ -33,6 +33,8 @@ export default defineConfig({
         // exceljs（約1MB）もオフラインで使えるよう、プリキャッシュの上限を広げる
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: '/index.html',
+        // sitemap.xml / robots.txt は SPA の index.html に置き換えずにそのまま返す
+        navigateFallbackDenylist: [/^\/sitemap\.xml$/, /^\/robots\.txt$/],
       },
     }),
   ],
