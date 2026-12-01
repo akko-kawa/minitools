@@ -42,7 +42,7 @@ const RELATED = ['power-simulator']
 const DEFAULT_LIMIT_KG = '10'
 
 function initialState(): PackState {
-  const main = newBag({ name: 'メイン防災リュック', limitKg: '15', items: makeTemplateItems(TEMPLATES[0]) })
+  const main = newBag({ name: 'メイン防災リュック', limitKg: '15', items: makeTemplateItems(TEMPLATES.find((t) => t.id === 'bousai') ?? TEMPLATES[0]) })
   const sub = newBag({ name: 'サブ・家族用', limitKg: '10' })
   return { bags: [main, sub], activeId: main.id }
 }
