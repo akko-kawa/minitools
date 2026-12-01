@@ -11,8 +11,8 @@ export interface Template {
   id: string
   label: string
   icon: string
-  /** 推奨の目標重量（kg）。空欄＝制限なし */
-  limitKg: string
+  /** true＝車載・キャンプ向け（読み込み時に目標上限を「制限なし」にする） */
+  unlimited: boolean
   rows: Row[]
 }
 
@@ -21,7 +21,7 @@ export const TEMPLATES: Template[] = [
     id: 'bousai',
     label: '防災リュック（標準・1人用）',
     icon: '🎒',
-    limitKg: '',
+    unlimited: false,
     rows: [
       ['food', '飲料水 500ml', 530, 6, true],
       ['food', 'アルファ米・非常食', 100, 3, true],
@@ -61,7 +61,7 @@ export const TEMPLATES: Template[] = [
     id: 'baby',
     label: '防災リュック（乳幼児・子連れ向け）',
     icon: '👶',
-    limitKg: '10',
+    unlimited: false,
     rows: [
       ['food', '飲料水 500ml', 530, 4, true],
       ['food', '液体ミルク（240ml）', 280, 3, true],
@@ -95,7 +95,7 @@ export const TEMPLATES: Template[] = [
     id: 'car',
     label: '防災リュック（車載・避難所待機用）',
     icon: '🚗',
-    limitKg: '',
+    unlimited: true,
     rows: [
       ['food', '飲料水 2L', 2080, 3, true],
       ['food', 'アルファ米・非常食', 100, 6, true],
@@ -127,7 +127,7 @@ export const TEMPLATES: Template[] = [
     id: 'travel',
     label: '国内旅行（1泊2日・大人）',
     icon: '🧳',
-    limitKg: '',
+    unlimited: false,
     rows: [
       ['clothing', '着替え（1日分）', 600, 1, true],
       ['clothing', '下着・靴下', 150, 1, true],
@@ -154,7 +154,7 @@ export const TEMPLATES: Template[] = [
     id: 'camp',
     label: 'キャンプ・アウトドア（1泊）',
     icon: '⛺',
-    limitKg: '',
+    unlimited: true,
     rows: [
       ['other', 'テント', 2500, 1, true],
       ['other', 'グランドシート', 500, 1, false],

@@ -23,6 +23,7 @@ import {
   itemGrams,
   itemLabel,
   itemQty,
+  limitG,
   newBag,
   newId,
   newItem,
@@ -37,6 +38,8 @@ import { QUICK_ITEMS, TEMPLATES, makeTemplateItems } from './templates'
 const TITLE = '旅行・キャンプ・防災リュック 持ち物リスト＆重さ計算ツール'
 const STORAGE_KEY = 'minitools:packing-weight:v1'
 const RELATED = ['power-simulator']
+/** テンプレート読み込みで「制限なし」から戻すときの標準の目標上限（kg） */
+const DEFAULT_LIMIT_KG = '10'
 
 function initialState(): PackState {
   const main = newBag({ name: 'メイン防災リュック', limitKg: '15', items: makeTemplateItems(TEMPLATES[0]) })
@@ -150,14 +153,21 @@ export default function PackingWeightPage() {
 
   const applyTemplate = (i: number) => {
     const t = TEMPLATES[i]
-    if (tplMode === 'append') {
-      addItems(makeTemplateItems(t))
-      setToast(`「${t.label}」を追加しました`)
+    const append = tplMode === 'append'
+    // 車載・キャンプ → 「制限なし」に。それ以外は「制限なし」だった場合だけ標準の目安へ戻す
+    // （追加モードでは既存の荷物があるため、上限を緩める方向だけ自動で切り替える）
+    const nextLimit = t.unlimited ? '' : !append && limitG(bag) === null ? DEFAULT_LIMIT_KG : bag.limitKg
+    const changed = nextLimit !== bag.limitKg
+    const note = changed ? (nextLimit ? `（目標上限を${nextLimit}kgに設定）` : '（目標上限を「制限なし」に変更）') : ''
+    if (append) {
+      if (bag.items.length >= MAX_ITEMS) return setToast(`1つのバッグに登録できるのは${MAX_ITEMS}件までです`)
+      patchBag((b) => ({ items: [...b.items, ...makeTemplateItems(t)].slice(0, MAX_ITEMS), limitKg: nextLimit }))
+      setToast(`「${t.label}」を追加しました${note}`)
       return
     }
     if (bag.items.length && !window.confirm(`現在のリスト（${bag.items.length}件）を「${t.label}」で上書きしますか？`)) return
-    patchBag({ items: makeTemplateItems(t) })
-    setToast(`「${t.label}」を読み込みました`)
+    patchBag({ items: makeTemplateItems(t), limitKg: nextLimit })
+    setToast(`「${t.label}」を読み込みました${note}`)
   }
   const clearItems = () => {
     if (bag.items.length && !window.confirm('このバッグの持ち物をすべて消して、空の状態にしますか？')) return

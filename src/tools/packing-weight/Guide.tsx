@@ -113,6 +113,10 @@ export default function Guide() {
           ))}
         </dl>
       </div>
+
+      <p className="border-t border-slate-100 pt-4 text-xs leading-relaxed text-slate-500">
+        ※掲載しているアイテムの重さや背負える重量の目安は一般的な数値をもとにした参考値です。実際の重量は製品仕様や体格・体力に合わせてご確認ください。
+      </p>
     </section>
   )
 }
