@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import { site } from '../config/site'
 
 interface PageMeta {
@@ -6,6 +7,8 @@ interface PageMeta {
   title?: string
   /** meta description */
   description?: string
+  /** false にすると canonical / og:url を出さない（404ページ用）。既定 true */
+  canonical?: boolean
 }
 
 function setMeta(attr: 'name' | 'property', key: string, content: string) {
@@ -18,11 +21,43 @@ function setMeta(attr: 'name' | 'property', key: string, content: string) {
   el.setAttribute('content', content)
 }
 
+function removeMeta(attr: 'name' | 'property', key: string) {
+  document.head.querySelector(`meta[${attr}="${key}"]`)?.remove()
+}
+
+function setCanonical(href: string | null) {
+  let el = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+  if (href === null) {
+    el?.remove()
+    return
+  }
+  if (!el) {
+    el = document.createElement('link')
+    el.setAttribute('rel', 'canonical')
+    document.head.appendChild(el)
+  }
+  el.setAttribute('href', href)
+}
+
 /**
- * ページごとに <title> と <meta name="description"> (＋OGP) を書き換えるフック。
+ * 正規URLを組み立てる。site.url を基点に、クエリ・ハッシュは含めない。
+ * 末尾スラッシュはトップ（'/'）以外では取り除く。site.url 未設定なら null。
+ */
+export function canonicalUrl(pathname: string): string | null {
+  if (!site.url) return null
+  const base = site.url.replace(/\/+$/, '')
+  const path = pathname === '/' ? '/' : pathname.replace(/\/+$/, '') || '/'
+  return base + path
+}
+
+/**
+ * ページごとに <title> と <meta name="description"> (＋OGP)、
+ * <link rel="canonical"> / og:url を書き換えるフック。
  * @example usePageMeta({ title: '収容人数シミュレーター', description: '…' })
  */
-export function usePageMeta({ title, description }: PageMeta) {
+export function usePageMeta({ title, description, canonical = true }: PageMeta) {
+  const { pathname } = useLocation()
+
   useEffect(() => {
     const fullTitle = title ? `${title} | ${site.name}` : site.name
     document.title = fullTitle
@@ -32,4 +67,11 @@ export function usePageMeta({ title, description }: PageMeta) {
       setMeta('property', 'og:description', description)
     }
   }, [title, description])
+
+  useEffect(() => {
+    const url = canonical ? canonicalUrl(pathname) : null
+    setCanonical(url)
+    if (url) setMeta('property', 'og:url', url)
+    else removeMeta('property', 'og:url')
+  }, [pathname, canonical])
 }

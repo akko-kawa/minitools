@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { usePageMeta } from '../hooks/usePageMeta'
 
 export default function NotFound() {
-  usePageMeta({ title: 'ページが見つかりません' })
+  usePageMeta({ title: 'ページが見つかりません', canonical: false })
   return (
     <div className="py-20 text-center">
       <p className="text-5xl">🔍</p>
