@@ -114,6 +114,18 @@ export const tools: Tool[] = [
     component: lazy(() => import('../tools/power-simulator/PowerSimulatorPage')),
     publishedAt: '2026-12-01',
   },
+  {
+    id: 'packing-weight',
+    title: '旅行・キャンプ・防災リュック 持ち物リスト＆重さ計算ツール',
+    description:
+      '防災リュック・旅行・キャンプの持ち物リストを作り、合計重量を自動計算。目標重量メーター、カテゴリ別の重さ、重いアイテムTOP5、必須だけの重さを表示。テンプレート、チェックリスト印刷、Excel、テキストコピー対応。オフラインでも使えます。',
+    category: 'life',
+    path: '/tools/packing-weight',
+    icon: '🎒',
+    tags: ['防災リュック', '非常持ち出し袋', '持ち物リスト', 'チェックリスト', '重さ', '旅行', 'パッキング', 'キャンプ', '防災グッズ', '避難', 'Excel'],
+    component: lazy(() => import('../tools/packing-weight/PackingWeightPage')),
+    publishedAt: '2026-12-01',
+  },
 ]
 
 export function getCategoryLabel(id: CategoryId): string {
