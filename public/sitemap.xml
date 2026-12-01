@@ -2,73 +2,73 @@
 <!-- ツールを追加したら src/data/tools.ts の path をここにも追加すること -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://minitools-brs.pages.dev/</loc>
+    <loc>https://minitools-jp.com/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://minitools-brs.pages.dev/tools/venue-layout</loc>
+    <loc>https://minitools-jp.com/tools/venue-layout</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://minitools-brs.pages.dev/tools/business-days</loc>
+    <loc>https://minitools-jp.com/tools/business-days</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://minitools-brs.pages.dev/tools/work-calendar</loc>
+    <loc>https://minitools-jp.com/tools/work-calendar</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://minitools-brs.pages.dev/tools/group-maker</loc>
+    <loc>https://minitools-jp.com/tools/group-maker</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://minitools-brs.pages.dev/tools/wareki-age</loc>
+    <loc>https://minitools-jp.com/tools/wareki-age</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://minitools-brs.pages.dev/tools/timetable</loc>
+    <loc>https://minitools-jp.com/tools/timetable</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://minitools-brs.pages.dev/tools/power-simulator</loc>
+    <loc>https://minitools-jp.com/tools/power-simulator</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://minitools-brs.pages.dev/tools/packing-weight</loc>
+    <loc>https://minitools-jp.com/tools/packing-weight</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://minitools-brs.pages.dev/tools/trip-split</loc>
+    <loc>https://minitools-jp.com/tools/trip-split</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://minitools-brs.pages.dev/about</loc>
+    <loc>https://minitools-jp.com/about</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://minitools-brs.pages.dev/privacy</loc>
+    <loc>https://minitools-jp.com/privacy</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>

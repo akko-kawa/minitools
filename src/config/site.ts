@@ -2,7 +2,7 @@
 export const site = {
   name: 'みんなのミニツール集',
   /** 例: 'https://example.com'（末尾スラッシュなし）。OGP等で使う場合に設定 */
-  url: '',
+  url: 'https://minitools-jp.com',
   /** お問い合わせフォームなど外部リンク（Googleフォーム等）。空ならフッターに「準備中」表示 */
   contactUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSc1smy_2Ie-8BmH7zk4MGLejJWINLQ5wvJayJA0-mO_Sz8sBw/viewform',
   /** 運営者名（プライバシーポリシー等に表示） */
