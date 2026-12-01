@@ -102,6 +102,18 @@ export const tools: Tool[] = [
     component: lazy(() => import('../tools/timetable/TimetablePage')),
     publishedAt: '2026-11-30',
   },
+  {
+    id: 'power-simulator',
+    title: 'ポータブル電源・モバイルバッテリー稼働時間＆電気代シミュレーター',
+    description:
+      'ポータブル電源・モバイルバッテリーで家電が何時間動くか、停電時に何日もつかを計算。mAh→Wh換算、充電残量・変換効率を考慮。家電の電気代（1時間・1日・1ヶ月・1年）も同時計算。Excel・印刷・テキストコピー対応、オフラインでも使えます。',
+    category: 'life',
+    path: '/tools/power-simulator',
+    icon: '🔋',
+    tags: ['ポータブル電源', 'モバイルバッテリー', '稼働時間', '電気代', '消費電力', '停電', '防災', 'キャンプ', '車中泊', 'mAh', 'Wh', 'Excel'],
+    component: lazy(() => import('../tools/power-simulator/PowerSimulatorPage')),
+    publishedAt: '2026-12-01',
+  },
 ]
 
 export function getCategoryLabel(id: CategoryId): string {
