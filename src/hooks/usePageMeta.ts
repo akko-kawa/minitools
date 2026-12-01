@@ -9,6 +9,8 @@ interface PageMeta {
   description?: string
   /** false にすると canonical / og:url を出さない（404ページ用）。既定 true */
   canonical?: boolean
+  /** true にすると <meta name="robots" content="noindex"> を付ける（404ページ用）。既定 false */
+  noindex?: boolean
 }
 
 function setMeta(attr: 'name' | 'property', key: string, content: string) {
@@ -55,7 +57,7 @@ export function canonicalUrl(pathname: string): string | null {
  * <link rel="canonical"> / og:url を書き換えるフック。
  * @example usePageMeta({ title: '収容人数シミュレーター', description: '…' })
  */
-export function usePageMeta({ title, description, canonical = true }: PageMeta) {
+export function usePageMeta({ title, description, canonical = true, noindex = false }: PageMeta) {
   const { pathname } = useLocation()
 
   useEffect(() => {
@@ -74,4 +76,9 @@ export function usePageMeta({ title, description, canonical = true }: PageMeta) 
     if (url) setMeta('property', 'og:url', url)
     else removeMeta('property', 'og:url')
   }, [pathname, canonical])
+
+  useEffect(() => {
+    if (noindex) setMeta('name', 'robots', 'noindex')
+    else removeMeta('name', 'robots')
+  }, [noindex])
 }
