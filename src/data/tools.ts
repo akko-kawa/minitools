@@ -126,6 +126,18 @@ export const tools: Tool[] = [
     component: lazy(() => import('../tools/packing-weight/PackingWeightPage')),
     publishedAt: '2026-12-01',
   },
+  {
+    id: 'trip-split',
+    title: '遠征・旅行・オフ会の予算＆立替精算（最小回数）計算ツール',
+    description:
+      '旅行・遠征・キャンプ・オフ会の立替を最小回数の送金で精算。傾斜割り勘、特定メンバーだけの立替、10円・100円単位の端数処理に対応。1人なら推し活遠征の予算管理に。LINE用テキスト・Excel精算書・印刷対応、オフラインでも使えます。',
+    category: 'life',
+    path: '/tools/trip-split',
+    icon: '💸',
+    tags: ['割り勘', '立替', '精算', '旅行', '遠征', '推し活', 'オフ会', '幹事', 'キャンプ', 'BBQ', '傾斜', '予算', 'PayPay', 'LINE', 'Excel'],
+    component: lazy(() => import('../tools/trip-split/TripSplitPage')),
+    publishedAt: '2026-12-01',
+  },
 ]
 
 export function getCategoryLabel(id: CategoryId): string {
