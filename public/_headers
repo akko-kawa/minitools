@@ -1,0 +1,5 @@
+# Cloudflare Pages 用。Service Worker 本体はCDN/ブラウザにキャッシュさせず、デプロイ直後から更新を検出できるようにする
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache

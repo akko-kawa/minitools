@@ -45,7 +45,8 @@ export default defineConfig({
     staticCanonical(),
     VitePWA({
       registerType: 'autoUpdate',
-      injectRegister: 'auto',
+      // 登録は src/main.tsx の registerSW()（更新を検知したら自動リロード）で行う
+      injectRegister: false,
       includeAssets: ['favicon.svg', 'robots.txt', 'sitemap.xml'],
       manifest: {
         name: 'みんなのミニツール集',
@@ -66,6 +67,10 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,ico,txt,webmanifest}'],
         // exceljs（約1MB）もオフラインで使えるよう、プリキャッシュの上限を広げる
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+        // 新しいSWは待機せず即有効化し、開いているページも即座に制御下に置く。古いプリキャッシュは削除
+        skipWaiting: true,
+        clientsClaim: true,
+        cleanupOutdatedCaches: true,
         navigateFallback: '/index.html',
         // sitemap.xml / robots.txt / ads.txt は SPA の index.html に置き換えずにそのまま返す
         navigateFallbackDenylist: [/^\/sitemap\.xml$/, /^\/robots\.txt$/, /^\/ads\.txt$/],
