@@ -67,8 +67,8 @@ export default defineConfig({
         // exceljs（約1MB）もオフラインで使えるよう、プリキャッシュの上限を広げる
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: '/index.html',
-        // sitemap.xml / robots.txt は SPA の index.html に置き換えずにそのまま返す
-        navigateFallbackDenylist: [/^\/sitemap\.xml$/, /^\/robots\.txt$/],
+        // sitemap.xml / robots.txt / ads.txt は SPA の index.html に置き換えずにそのまま返す
+        navigateFallbackDenylist: [/^\/sitemap\.xml$/, /^\/robots\.txt$/, /^\/ads\.txt$/],
       },
     }),
   ],

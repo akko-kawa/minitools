@@ -8,6 +8,6 @@ export const site = {
   /** 運営者名（プライバシーポリシー等に表示） */
   operator: 'みんなのミニツール集 運営者',
   /** Google AdSense のパブリッシャーID（例: 'ca-pub-1234567890123456'）。空なら広告は表示されない */
-  adsenseClient: '',
+  adsenseClient: 'ca-pub-8533158495728230',
   copyrightSince: 2026,
 } as const
