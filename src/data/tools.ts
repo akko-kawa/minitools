@@ -140,6 +140,18 @@ export const tools: Tool[] = [
     component: lazyPage(() => import('../tools/trip-split/TripSplitPage')),
     publishedAt: '2026-12-01',
   },
+  {
+    id: 'world-clock',
+    title: '世界時計・時差計算ツール',
+    description:
+      '日本とニューヨーク・ロンドン・パリ・シンガポールなど世界の主要都市の現在時刻と時差を一覧表示。日時を指定すれば「日本の◯時は現地の何時？」を一括変換し、LINE・メール用にコピー。サマータイム自動対応、登録不要。',
+    category: 'business',
+    path: '/tools/world-clock',
+    icon: '🌏',
+    tags: ['世界時計', '時差', '時差計算', '現地時間', '日本時間', 'サマータイム', '夏時間', 'タイムゾーン', '海外', '旅行', 'リモートワーク', '会議', 'ニューヨーク', 'ロンドン', 'ハワイ'],
+    component: lazyPage(() => import('../tools/world-clock/WorldClockPage')),
+    publishedAt: '2026-12-12',
+  },
 ]
 
 export function getCategoryLabel(id: CategoryId): string {
