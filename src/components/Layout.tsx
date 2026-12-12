@@ -58,13 +58,7 @@ export default function Layout() {
             <Link to="/about" className="hover:text-slate-800">このサイトについて</Link>
             <Link to="/about#disclaimer" className="hover:text-slate-800">免責事項</Link>
             <Link to="/privacy" className="hover:text-slate-800">プライバシーポリシー</Link>
-            {site.contactUrl ? (
-              <a href={site.contactUrl} target="_blank" rel="noopener noreferrer" className="hover:text-slate-800">
-                お問い合わせ ↗
-              </a>
-            ) : (
-              <span className="text-slate-400">お問い合わせ（準備中）</span>
-            )}
+            <Link to="/contact" className="hover:text-slate-800">お問い合わせ</Link>
           </nav>
           <p>© {years} {site.name}</p>
         </div>

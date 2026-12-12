@@ -21,7 +21,13 @@ export default function About() {
           <li>処理はすべてお使いの端末内で行われ、入力データはサーバーへ送信されません。</li>
           <li>スマートフォンのホーム画面に追加すると、アプリのように起動でき、オフラインでも利用できます。</li>
         </ul>
-        <p>ツールは順次追加していきます。ご要望はお問い合わせ窓口からお寄せください。</p>
+        <p>
+          ツールは順次追加していきます。ご要望は
+          <Link to="/contact" className="text-teal-700 underline">
+            お問い合わせ
+          </Link>
+          からお寄せください。
+        </p>
       </section>
 
       <section id="disclaimer">
@@ -57,14 +63,11 @@ export default function About() {
       <section>
         <h2>お問い合わせ</h2>
         <p>
-          {site.contactUrl ? (
-            <a href={site.contactUrl} target="_blank" rel="noopener noreferrer" className="text-teal-700 underline">
-              お問い合わせフォーム
-            </a>
-          ) : (
-            'お問い合わせフォーム（準備中）'
-          )}
-          よりご連絡ください。個人情報の取り扱いについては
+          ツールの不具合のご報告やご要望は、
+          <Link to="/contact" className="text-teal-700 underline">
+            お問い合わせページ
+          </Link>
+          のフォームよりご連絡ください。個人情報の取り扱いについては
           <Link to="/privacy" className="text-teal-700 underline">
             プライバシーポリシー
           </Link>

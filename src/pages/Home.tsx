@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import AdSlot from '../components/AdSlot'
 import ToolCard from '../components/ToolCard'
+import { site } from '../config/site'
 import { categories, tools, type CategoryId } from '../data/tools'
 import { usePageMeta } from '../hooks/usePageMeta'
 
@@ -14,8 +15,11 @@ export default function Home() {
   const [params, setParams] = useSearchParams()
   const [keyword, setKeyword] = useState('')
 
+  // ツールが1件もないカテゴリはタブに出さない（ツールを追加すれば自動で表示される）
+  const usedCategories = categories.filter((c) => tools.some((t) => t.category === c.id))
+
   const catParam = params.get('cat')
-  const filter: Filter = categories.some((c) => c.id === catParam) ? (catParam as CategoryId) : 'all'
+  const filter: Filter = usedCategories.some((c) => c.id === catParam) ? (catParam as CategoryId) : 'all'
 
   const setFilter = (f: Filter) => {
     setParams(f === 'all' ? {} : { cat: f }, { replace: true })
@@ -32,7 +36,7 @@ export default function Home() {
 
   const filters: { id: Filter; label: string; count: number }[] = [
     { id: 'all', label: 'すべて', count: tools.length },
-    ...categories.map((c) => ({
+    ...usedCategories.map((c) => ({
       id: c.id,
       label: `${c.icon} ${c.label}`,
       count: tools.filter((t) => t.category === c.id).length,
@@ -92,6 +96,30 @@ export default function Home() {
       </section>
 
       <AdSlot slot="home-bottom" label="広告（トップ下部）" />
+
+      <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-6 text-[15px] leading-relaxed text-slate-700">
+        <h2 className="text-lg font-bold text-slate-800">{site.name}について</h2>
+        <p>
+          {site.name}は、仕事や暮らしの中で「ちょっと計算したい」「さっと図や表にしたい」ときに、
+          ブラウザを開くだけで使える無料ツールを集めたサイトです。
+          たとえば、会議やセミナーの幹事が会場に何人入るかを確かめたいとき、事務担当者が祝日を考慮して締切日を逆算したいとき、
+          旅行や飲み会のあとに立て替えた費用を精算したいとき、防災やキャンプに備えてポータブル電源が何時間もつかを知りたいとき──
+          そんな場面ですぐに答えが出せるよう、用途をしぼったツールを用意しています。
+        </p>
+        <p>
+          使い方はかんたんです。上の一覧から目的のツールを選び、画面の案内に沿って数値や日付を入力するだけで、結果がその場で表示されます。
+          多くのツールは、設定をURLにして共有したり、結果をコピー・印刷したり、Excel形式で保存したりできます。
+          各ツールのページ下部には、計算の考え方やよくある質問をまとめた解説も載せています。
+        </p>
+        <p>
+          計算はすべてお使いの端末の中で行い、入力した内容がサーバーに送信されることはありません。会員登録も不要です。
+          ツールは順次追加していきますので、「こんなツールがほしい」というご要望があれば
+          <Link to="/contact" className="text-teal-700 underline">
+            お問い合わせ
+          </Link>
+          からお気軽にお寄せください。
+        </p>
+      </section>
     </div>
   )
 }

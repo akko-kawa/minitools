@@ -1,6 +1,15 @@
-import { useEffect } from 'react'
+import { createContext, useContext, useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { site } from '../config/site'
+
+/** 事前生成時に usePageMeta の値を受け取る入れ物（src/entry-server.tsx が用意。ブラウザでは null） */
+export interface CollectedMeta {
+  title?: string
+  description?: string
+  canonical?: string | null
+  noindex?: boolean
+}
+export const PageMetaCollector = createContext<CollectedMeta | null>(null)
 
 interface PageMeta {
   /** ページ固有のタイトル。サイト名は自動で付与される。省略時はサイト名のみ */
@@ -59,6 +68,15 @@ export function canonicalUrl(pathname: string): string | null {
  */
 export function usePageMeta({ title, description, canonical = true, noindex = false }: PageMeta) {
   const { pathname } = useLocation()
+
+  // ビルド時の事前生成では useEffect が動かないので、描画中に値を書き留める
+  const collector = useContext(PageMetaCollector)
+  if (collector) {
+    collector.title = title ? `${title} | ${site.name}` : site.name
+    collector.description = description
+    collector.canonical = canonical ? canonicalUrl(pathname) : null
+    collector.noindex = noindex
+  }
 
   useEffect(() => {
     const fullTitle = title ? `${title} | ${site.name}` : site.name

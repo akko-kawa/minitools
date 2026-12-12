@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import StaticPage from '../components/StaticPage'
 import { site } from '../config/site'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -92,6 +93,13 @@ export default function Privacy() {
           お問い合わせの際に、お名前やメールアドレス等の個人情報をご入力いただく場合があります。
           これらの情報は、お問い合わせへの回答や必要な情報のご連絡のためにのみ利用し、それ以外の目的では利用しません。
         </p>
+        <p>
+          お問い合わせは
+          <Link to="/contact" className="text-teal-700 underline">
+            お問い合わせページ
+          </Link>
+          のフォーム（Google LLC が提供する Google フォーム）で受け付けており、送信内容は Google のサービス上に保存されます。
+        </p>
       </section>
 
       <section>
@@ -113,6 +121,8 @@ export default function Privacy() {
 
       <p className="text-sm text-slate-500">
         制定日：2026年11月30日
+        <br />
+        改定日：2026年12月12日
         <br />
         運営者：{site.operator}
       </p>

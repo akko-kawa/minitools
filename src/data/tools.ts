@@ -1,4 +1,4 @@
-import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
+import { lazyPage, type PreloadableComponent } from '../lib/lazyPage'
 
 /** カテゴリ定義。ここに追加するとトップページのフィルタボタンが自動で増える */
 export const categories = [
@@ -24,7 +24,9 @@ export interface Tool {
   /** 検索用タグ */
   tags: string[]
   /** ツール本体（遅延読込）。App.tsx でルートが自動生成される */
-  component: LazyExoticComponent<ComponentType>
+  component: PreloadableComponent
+  /** 内容を大きく更新した日（YYYY-MM-DD）。sitemap の lastmod に使う（省略時は publishedAt） */
+  updatedAt?: string
   /** 公開日（YYYY-MM-DD）。新着表示などに利用 */
   publishedAt?: string
 }
@@ -39,7 +41,7 @@ export const tools: Tool[] = [
     path: '/tools/venue-layout',
     icon: '🪑',
     tags: ['会議室', 'セミナー', '収容人数', '座席配置', '長机', 'レイアウト'],
-    component: lazy(() => import('../tools/venue-layout/VenueLayoutPage')),
+    component: lazyPage(() => import('../tools/venue-layout/VenueLayoutPage')),
     publishedAt: '2026-11-30',
   },
   {
@@ -51,7 +53,7 @@ export const tools: Tool[] = [
     path: '/tools/business-days',
     icon: '📅',
     tags: ['営業日', '祝日', '締切', '納期', '期限', '逆算', '何日後', '土日祝'],
-    component: lazy(() => import('../tools/business-days/BusinessDaysPage')),
+    component: lazyPage(() => import('../tools/business-days/BusinessDaysPage')),
     publishedAt: '2026-11-30',
   },
   {
@@ -63,7 +65,7 @@ export const tools: Tool[] = [
     path: '/tools/work-calendar',
     icon: '🗓️',
     tags: ['勤務カレンダー', '年間カレンダー', '就業日数', '所定労働時間', '法定休日', 'Excel', '会社カレンダー', '年間休日'],
-    component: lazy(() => import('../tools/work-calendar/WorkCalendarPage')),
+    component: lazyPage(() => import('../tools/work-calendar/WorkCalendarPage')),
     publishedAt: '2026-11-30',
   },
   {
@@ -75,7 +77,7 @@ export const tools: Tool[] = [
     path: '/tools/group-maker',
     icon: '👥',
     tags: ['班分け', 'グループ分け', 'チーム分け', 'ランダム', 'シャッフル', '研修', 'ワークショップ', '名簿', 'Excel'],
-    component: lazy(() => import('../tools/group-maker/GroupMakerPage')),
+    component: lazyPage(() => import('../tools/group-maker/GroupMakerPage')),
     publishedAt: '2026-11-30',
   },
   {
@@ -87,7 +89,7 @@ export const tools: Tool[] = [
     path: '/tools/wareki-age',
     icon: '🎂',
     tags: ['和暦', '西暦', '年齢', '早見表', '卒業年度', '入学年度', '履歴書', '学歴', '干支', '早生まれ', '生年月日', '一括変換', 'Excel'],
-    component: lazy(() => import('../tools/wareki-age/WarekiAgePage')),
+    component: lazyPage(() => import('../tools/wareki-age/WarekiAgePage')),
     publishedAt: '2026-11-30',
   },
   {
@@ -99,7 +101,7 @@ export const tools: Tool[] = [
     path: '/tools/timetable',
     icon: '⏱️',
     tags: ['タイムテーブル', '進行表', '式次第', 'タイムスケジュール', '会議', '研修', 'ワークショップ', 'イベント', 'Excel'],
-    component: lazy(() => import('../tools/timetable/TimetablePage')),
+    component: lazyPage(() => import('../tools/timetable/TimetablePage')),
     publishedAt: '2026-11-30',
   },
   {
@@ -111,7 +113,7 @@ export const tools: Tool[] = [
     path: '/tools/power-simulator',
     icon: '🔋',
     tags: ['ポータブル電源', 'モバイルバッテリー', '稼働時間', '電気代', '消費電力', '停電', '防災', 'キャンプ', '車中泊', 'mAh', 'Wh', 'Excel'],
-    component: lazy(() => import('../tools/power-simulator/PowerSimulatorPage')),
+    component: lazyPage(() => import('../tools/power-simulator/PowerSimulatorPage')),
     publishedAt: '2026-12-01',
   },
   {
@@ -123,7 +125,7 @@ export const tools: Tool[] = [
     path: '/tools/packing-weight',
     icon: '🎒',
     tags: ['防災リュック', '非常持ち出し袋', '持ち物リスト', 'チェックリスト', '重さ', '旅行', 'パッキング', 'キャンプ', '防災グッズ', '避難', 'Excel'],
-    component: lazy(() => import('../tools/packing-weight/PackingWeightPage')),
+    component: lazyPage(() => import('../tools/packing-weight/PackingWeightPage')),
     publishedAt: '2026-12-01',
   },
   {
@@ -135,7 +137,7 @@ export const tools: Tool[] = [
     path: '/tools/trip-split',
     icon: '💸',
     tags: ['割り勘', '立替', '精算', '旅行', '遠征', '推し活', 'オフ会', '幹事', 'キャンプ', 'BBQ', '傾斜', '予算', 'PayPay', 'LINE', 'Excel'],
-    component: lazy(() => import('../tools/trip-split/TripSplitPage')),
+    component: lazyPage(() => import('../tools/trip-split/TripSplitPage')),
     publishedAt: '2026-12-01',
   },
 ]
