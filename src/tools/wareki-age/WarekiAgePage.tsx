@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import AdSlot from '../../components/AdSlot'
+import ToolCard from '../../components/ToolCard'
 import Segmented from '../../components/ui/Segmented'
+import { tools } from '../../data/tools'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { copyText } from '../../lib/exportSvgPng'
 import BulkTab from './BulkTab'
@@ -10,6 +12,7 @@ import PersonalTab from './PersonalTab'
 import TableTab from './TableTab'
 
 const TITLE = '和暦・西暦・年齢・卒業年度 早見表＆一括変換ツール'
+const RELATED = ['otoshidama', 'business-days']
 
 type Tab = 'personal' | 'table' | 'bulk'
 const TABS: { value: Tab; label: string; sub: string }[] = [
@@ -71,6 +74,17 @@ export default function WarekiAgePage() {
       </div>
 
       <AdSlot slot="wareki-age-bottom" label="広告（ツール下部）" />
+
+      <section className="space-y-3 print:hidden" aria-label="関連ツール">
+        <h2 className="text-lg font-bold text-slate-800">あわせて使える関連ツール</h2>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {tools
+            .filter((x) => RELATED.includes(x.id))
+            .map((tool) => (
+              <ToolCard key={tool.id} tool={tool} />
+            ))}
+        </div>
+      </section>
 
       <Guide />
 

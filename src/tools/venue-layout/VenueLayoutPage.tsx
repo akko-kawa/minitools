@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import AdSlot from '../../components/AdSlot'
+import ToolCard from '../../components/ToolCard'
 import NumberField from '../../components/ui/NumberField'
 import Segmented from '../../components/ui/Segmented'
+import { tools } from '../../data/tools'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { copyText, downloadSvgAsPng } from '../../lib/exportSvgPng'
 import { capacitySummary, computeLayout } from './calc'
@@ -22,6 +24,7 @@ import {
 } from './state'
 
 const TITLE = '会場レイアウト＆収容人数シミュレーター'
+const RELATED = ['timetable', 'group-maker']
 
 function Stat({ label, value, unit, accent, note }: { label: string; value: string; unit?: string; accent?: boolean; note?: string }) {
   return (
@@ -284,6 +287,17 @@ export default function VenueLayoutPage() {
       </div>
 
       <AdSlot slot="venue-layout-bottom" label="広告（ツール下部）" />
+
+      <section className="space-y-3 print:hidden" aria-label="関連ツール">
+        <h2 className="text-lg font-bold text-slate-800">あわせて使える関連ツール</h2>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {tools
+            .filter((x) => RELATED.includes(x.id))
+            .map((tool) => (
+              <ToolCard key={tool.id} tool={tool} />
+            ))}
+        </div>
+      </section>
 
       <Guide />
 

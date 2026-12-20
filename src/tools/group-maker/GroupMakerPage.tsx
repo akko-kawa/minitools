@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import AdSlot from '../../components/AdSlot'
+import ToolCard from '../../components/ToolCard'
 import NumberField from '../../components/ui/NumberField'
 import Segmented from '../../components/ui/Segmented'
+import { tools } from '../../data/tools'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { downloadBlob, XLSX_MIME } from '../../lib/download'
 import { copyText } from '../../lib/exportSvgPng'
@@ -27,6 +29,7 @@ import {
 import { groupCountOf, parseSettings, toSearchParams, type GroupSettings } from './state'
 
 const TITLE = '班分け・ランダムグループ分け＆Excel出力ツール'
+const RELATED = ['venue-layout', 'timetable']
 const MAX_PAIRS = 50
 
 /** 属性ごとの色（最大8色をくり返し） */
@@ -484,6 +487,17 @@ export default function GroupMakerPage() {
       <div className="print:hidden">
         <AdSlot slot="group-maker-bottom" label="広告（ツール下部）" />
       </div>
+
+      <section className="space-y-3 print:hidden" aria-label="関連ツール">
+        <h2 className="text-lg font-bold text-slate-800">あわせて使える関連ツール</h2>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {tools
+            .filter((x) => RELATED.includes(x.id))
+            .map((tool) => (
+              <ToolCard key={tool.id} tool={tool} />
+            ))}
+        </div>
+      </section>
 
       <Guide />
 

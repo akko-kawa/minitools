@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import AdSlot from '../../components/AdSlot'
+import ToolCard from '../../components/ToolCard'
 import NumberField from '../../components/ui/NumberField'
+import { tools } from '../../data/tools'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { downloadBlob, XLSX_MIME } from '../../lib/download'
 import { copyText } from '../../lib/exportSvgPng'
@@ -24,6 +26,7 @@ import SheetPreview from './SheetPreview'
 import { loadSaved, parseSettings, saveLocal, toSearchParams } from './state'
 
 const TITLE = '年間勤務カレンダー作成＆Excel出力ツール'
+const RELATED = ['business-days', 'timetable']
 const TYPES: DayType[] = ['work', 'legal', 'extra']
 const SHORT: Record<DayType, string> = { work: '出勤', legal: '法定休', extra: '法定外' }
 const YEARS = Array.from({ length: HOLIDAY_DATA_RANGE.to - 2000 + 1 }, (_, i) => 2000 + i)
@@ -358,6 +361,17 @@ export default function WorkCalendarPage() {
       <div className="print:hidden">
         <AdSlot slot="work-calendar-bottom" label="広告（ツール下部）" />
       </div>
+
+      <section className="space-y-3 print:hidden" aria-label="関連ツール">
+        <h2 className="text-lg font-bold text-slate-800">あわせて使える関連ツール</h2>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {tools
+            .filter((x) => RELATED.includes(x.id))
+            .map((tool) => (
+              <ToolCard key={tool.id} tool={tool} />
+            ))}
+        </div>
+      </section>
 
       <Guide />
 

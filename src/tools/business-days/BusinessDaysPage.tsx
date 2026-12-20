@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import AdSlot from '../../components/AdSlot'
+import ToolCard from '../../components/ToolCard'
 import NumberField from '../../components/ui/NumberField'
 import Segmented from '../../components/ui/Segmented'
+import { tools } from '../../data/tools'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { copyText } from '../../lib/exportSvgPng'
 import { WEEKDAYS_JA, daysInMonth, formatJa, formatShort, isValidISO, makeISO, todayISO, ymd } from '../../lib/isoDate'
@@ -26,6 +28,7 @@ import MiniCalendar, { CalendarLegend, monthsToShow } from './MiniCalendar'
 import { TAB_OPTIONS, defaultForm, parseForm, toSearchParams, type Direction, type FormState } from './state'
 
 const TITLE = '営業日・締切逆算計算機（日本の祝日対応）'
+const RELATED = ['work-calendar', 'world-clock']
 
 const QUICK: { n: number; dir: Direction; label: string }[] = [
   { n: 3, dir: 'after', label: '3営業日後' },
@@ -452,6 +455,17 @@ export default function BusinessDaysPage() {
       </div>
 
       <AdSlot slot="business-days-bottom" label="広告（ツール下部）" />
+
+      <section className="space-y-3 print:hidden" aria-label="関連ツール">
+        <h2 className="text-lg font-bold text-slate-800">あわせて使える関連ツール</h2>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {tools
+            .filter((x) => RELATED.includes(x.id))
+            .map((tool) => (
+              <ToolCard key={tool.id} tool={tool} />
+            ))}
+        </div>
+      </section>
 
       <Guide />
 
