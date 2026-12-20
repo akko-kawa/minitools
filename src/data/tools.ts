@@ -152,6 +152,18 @@ export const tools: Tool[] = [
     component: lazyPage(() => import('../tools/world-clock/WorldClockPage')),
     publishedAt: '2026-12-12',
   },
+  {
+    id: 'otoshidama',
+    title: 'お年玉「総額＆必要な新札枚数」計算機',
+    description:
+      '渡す相手の学年と人数を選ぶだけで、お年玉の総額と、1万円札・5千円札・千円札の新札が何枚必要かを自動計算。学年別の目安金額、ポチ袋ごとの中身の一覧、両替メモのコピー・印刷に対応。',
+    category: 'life',
+    path: '/tools/otoshidama',
+    icon: '🧧',
+    tags: ['お年玉', '新札', 'ピン札', '両替', '金種', '枚数', '相場', 'ポチ袋', 'お正月', '年末年始'],
+    component: lazyPage(() => import('../tools/otoshidama/OtoshidamaPage')),
+    publishedAt: '2026-12-20',
+  },
 ]
 
 export function getCategoryLabel(id: CategoryId): string {
