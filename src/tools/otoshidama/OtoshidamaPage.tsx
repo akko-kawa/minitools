@@ -28,7 +28,7 @@ import {
 } from './model'
 import PersonRow from './PersonRow'
 
-const TITLE = 'お年玉「総額＆必要な新札枚数」計算機'
+const TITLE = 'お年玉計算機'
 const STORAGE_KEY = 'minitools:otoshidama:v1'
 const RELATED = ['trip-split', 'wareki-age']
 

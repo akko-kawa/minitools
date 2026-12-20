@@ -35,7 +35,8 @@ import {
 } from './model'
 import { QUICK_ITEMS, TEMPLATES, makeTemplateItems } from './templates'
 
-const TITLE = '旅行・キャンプ・防災リュック 持ち物リスト＆重さ計算ツール'
+const TITLE = '持ち物リスト＆重さ計算'
+const SEO_TITLE = '持ち物リスト作成｜防災リュック・旅行の重さを自動計算'
 const STORAGE_KEY = 'minitools:packing-weight:v1'
 const RELATED = ['power-simulator']
 /** テンプレート読み込みで「制限なし」から戻すときの標準の目標上限（kg） */
@@ -74,7 +75,7 @@ const h2 = 'text-sm font-bold text-slate-700'
 
 export default function PackingWeightPage() {
   usePageMeta({
-    title: TITLE,
+    title: SEO_TITLE,
     description:
       '防災リュック・旅行・キャンプの持ち物リストを作り、合計重量を自動計算。目標重量メーター、カテゴリ別の重さ、重いアイテムTOP5、必須だけにした場合の重さを表示。テンプレート、チェックリスト印刷、Excel、テキストコピーに対応。オフラインでも使えます。',
   })

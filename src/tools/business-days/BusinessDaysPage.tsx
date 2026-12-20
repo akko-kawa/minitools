@@ -27,7 +27,8 @@ import Guide from './Guide'
 import MiniCalendar, { CalendarLegend, monthsToShow } from './MiniCalendar'
 import { TAB_OPTIONS, defaultForm, parseForm, toSearchParams, type Direction, type FormState } from './state'
 
-const TITLE = '営業日・締切逆算計算機（日本の祝日対応）'
+const TITLE = '営業日計算'
+const SEO_TITLE = '営業日計算｜◯営業日後・前の日付と締切を祝日対応で逆算'
 const RELATED = ['work-calendar', 'world-clock']
 
 const QUICK: { n: number; dir: Direction; label: string }[] = [
@@ -76,7 +77,7 @@ const chip = 'min-h-10 rounded-full border border-slate-200 bg-white px-3 text-s
 
 export default function BusinessDaysPage() {
   usePageMeta({
-    title: TITLE,
+    title: SEO_TITLE,
     description:
       '基準日から「◯営業日後」「◯営業日前」の日付や、期間内の営業日数を日本の祝日・振替休日に対応して計算。定休曜日・年末年始・夏季休暇・初日算入の設定、カレンダー表示、結果コピーに対応した無料ツールです。',
   })

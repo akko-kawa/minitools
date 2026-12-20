@@ -33,7 +33,8 @@ import {
   type PowerState,
 } from './model'
 
-const TITLE = 'ポータブル電源・モバイルバッテリー稼働時間＆電気代シミュレーター'
+const TITLE = 'ポータブル電源の稼働時間計算'
+const SEO_TITLE = 'ポータブル電源の稼働時間計算｜何時間使える？電気代も計算'
 const STORAGE_KEY = 'minitools:power-simulator:v1'
 const RELATED = ['wareki-age', 'business-days']
 
@@ -58,7 +59,7 @@ const presetBtn = 'min-h-11 rounded-lg border px-2.5 py-1.5 text-left text-sm fo
 
 export default function PowerSimulatorPage() {
   usePageMeta({
-    title: TITLE,
+    title: SEO_TITLE,
     description:
       'ポータブル電源・モバイルバッテリーで家電が何時間動くか、停電時に何日もつかを計算。mAh→Wh換算、変換効率・充電残量を考慮。家電の電気代（1時間・1日・1ヶ月・1年）も同時に計算し、Excel・印刷・テキストコピーに対応。オフラインでも使えます。',
   })

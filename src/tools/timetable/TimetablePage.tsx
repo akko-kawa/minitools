@@ -10,7 +10,8 @@ import { MAX_ROWS, computeTimes, dateLabel, fmtDur, fmtTime, newRow, sanitize, t
 import RowCard, { type RowAction } from './RowCard'
 import { TEMPLATES } from './templates'
 
-const TITLE = 'イベント・会議のタイムテーブル（進行表）作成＆Excel出力ツール'
+const TITLE = '進行表・タイムテーブル作成'
+const SEO_TITLE = '進行表・タイムテーブル作成｜時刻を自動計算してExcel出力'
 const STORAGE_KEY = 'minitools:timetable:v1'
 const RELATED = ['venue-layout', 'group-maker']
 
@@ -30,7 +31,7 @@ const label = 'mb-1 block text-sm font-medium text-slate-600'
 
 export default function TimetablePage() {
   usePageMeta({
-    title: TITLE,
+    title: SEO_TITLE,
     description:
       '会議・研修・イベントの進行表（タイムテーブル）を作成。所要時間を入れるだけで開始・終了時刻を自動計算し、目標終了時刻との差も表示。時刻が数式で連動するExcel出力、テキストコピー、印刷に対応。データはブラウザ内にのみ保存。',
   })

@@ -25,7 +25,8 @@ import Guide from './Guide'
 import SheetPreview from './SheetPreview'
 import { loadSaved, parseSettings, saveLocal, toSearchParams } from './state'
 
-const TITLE = '年間勤務カレンダー作成＆Excel出力ツール'
+const TITLE = '会社の年間カレンダー作成'
+const SEO_TITLE = '会社の年間カレンダー作成｜年間休日・労働日数を計算しExcel出力'
 const RELATED = ['business-days', 'timetable']
 const TYPES: DayType[] = ['work', 'legal', 'extra']
 const SHORT: Record<DayType, string> = { work: '出勤', legal: '法定休', extra: '法定外' }
@@ -71,7 +72,7 @@ const input =
 
 export default function WorkCalendarPage() {
   usePageMeta({
-    title: TITLE,
+    title: SEO_TITLE,
     description:
       '日本の祝日に対応した年度の勤務カレンダーを作成し、色分け・罫線・数式・印刷設定つきのExcelでダウンロード。法定休日・法定外休日の設定、年間就業日数・1ヶ月平均所定労働日数・労働時間を自動計算します。',
   })

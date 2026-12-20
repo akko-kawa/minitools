@@ -11,7 +11,8 @@ import Guide from './Guide'
 import PersonalTab from './PersonalTab'
 import TableTab from './TableTab'
 
-const TITLE = '和暦・西暦・年齢・卒業年度 早見表＆一括変換ツール'
+const TITLE = '年齢・卒業年度 早見表'
+const SEO_TITLE = '年齢・卒業年度の早見表｜生年月日から和暦・学歴を計算'
 const RELATED = ['otoshidama', 'business-days']
 
 type Tab = 'personal' | 'table' | 'bulk'
@@ -23,7 +24,7 @@ const TABS: { value: Tab; label: string; sub: string }[] = [
 
 export default function WarekiAgePage() {
   usePageMeta({
-    title: TITLE,
+    title: SEO_TITLE,
     description:
       '生年月日から和暦・西暦・満年齢・数え年・干支・早生まれを計算し、小学校〜大学院の入学・卒業年度を一覧表示。履歴書の学歴コピー、明治〜令和の早見表、名簿の生年月日をまとめて変換しExcel出力。データはサーバーに送信されません。',
   })

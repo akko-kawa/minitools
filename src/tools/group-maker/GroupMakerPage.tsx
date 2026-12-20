@@ -28,7 +28,8 @@ import {
 } from './grouping'
 import { groupCountOf, parseSettings, toSearchParams, type GroupSettings } from './state'
 
-const TITLE = '班分け・ランダムグループ分け＆Excel出力ツール'
+const TITLE = '班分けメーカー'
+const SEO_TITLE = '班分けメーカー｜名簿からランダムにグループ分け'
 const RELATED = ['venue-layout', 'timetable']
 const MAX_PAIRS = 50
 
@@ -45,7 +46,7 @@ interface Result {
 
 export default function GroupMakerPage() {
   usePageMeta({
-    title: TITLE,
+    title: SEO_TITLE,
     description:
       '名簿をコピペするだけで、班の数や1班の人数を指定してランダムに班分け。男女・部署などの属性を均等に配分、NGペア指定、手動入れ替え、リーダー選出、Excel・テキスト・印刷出力に対応。名簿はサーバーに送信されません。',
   })

@@ -36,7 +36,8 @@ import {
 import { PRESETS } from './presets'
 import { ExpenseRow, MemberRow, type RowAction } from './Rows'
 
-const TITLE = '遠征・旅行・オフ会の予算＆立替精算（最小回数）計算ツール'
+const TITLE = '旅行の割り勘・立替精算'
+const SEO_TITLE = '旅行の割り勘・立替精算｜最小回数の送金で精算'
 const STORAGE_KEY = 'minitools:trip-split:v1'
 const RELATED = ['packing-weight', 'power-simulator']
 
@@ -65,7 +66,7 @@ const h2 = 'text-sm font-bold text-slate-700'
 
 export default function TripSplitPage() {
   usePageMeta({
-    title: TITLE,
+    title: SEO_TITLE,
     description:
       '旅行・遠征・キャンプ・オフ会の立替を、最小回数の送金で精算できる割り勘計算ツール。傾斜割り勘、特定メンバーだけの立替、10円・100円単位の端数処理に対応。1人なら推し活遠征の予算管理に。LINE用テキスト・Excel精算書・印刷対応、オフラインでも使えます。',
   })
