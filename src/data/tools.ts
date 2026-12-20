@@ -42,6 +42,7 @@ export const tools: Tool[] = [
     icon: '🪑',
     tags: ['会議室', 'セミナー', '収容人数', '座席配置', '長机', 'レイアウト'],
     component: lazyPage(() => import('../tools/venue-layout/VenueLayoutPage')),
+    updatedAt: '2026-12-20',
     publishedAt: '2026-11-30',
   },
   {

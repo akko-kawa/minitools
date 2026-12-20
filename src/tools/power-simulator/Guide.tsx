@@ -12,6 +12,21 @@ export default function Guide() {
   ]
   return (
     <section className="space-y-6 rounded-2xl border border-slate-200 bg-white p-5 text-[15px] leading-relaxed text-slate-700 shadow-sm sm:p-8 print:hidden">
+      <div>
+        <h2 className="text-xl font-bold text-slate-800">ポータブル電源の稼働時間計算の使い方</h2>
+        <ol className="mt-2 list-decimal space-y-1 pl-5">
+          <li>
+            「<strong>手持ちのバッテリー</strong>」で、近い機種のボタン（小型モバイルバッテリー〜超大容量ポータブル電源）を選ぶか「＋ 空欄のバッテリーを追加」を押し、容量・現在の充電残量・変換効率を入れます。
+          </li>
+          <li>
+            「<strong>使いたい家電・デバイス</strong>」で家電を追加し、消費電力・台数・1日の使用時間を入れます。
+          </li>
+          <li>
+            「<strong>総合シミュレーション結果</strong>」で稼働時間と電気代を確認し、「Excel (.xlsx) で保存」「テキストでコピー（LINE・メモ用）」「🖨 稼働目安メモを印刷・PDF保存」で残します。
+          </li>
+        </ol>
+      </div>
+
       <h2 className="text-xl font-bold text-slate-800">ポータブル電源・モバイルバッテリーの稼働時間と電気代の基礎知識</h2>
 
       <div>

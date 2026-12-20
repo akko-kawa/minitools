@@ -10,6 +10,21 @@ export default function Guide() {
   ]
   return (
     <section className="space-y-6 rounded-2xl border border-slate-200 bg-white p-5 text-[15px] leading-relaxed text-slate-700 shadow-sm sm:p-8 print:hidden">
+      <div>
+        <h2 className="text-xl font-bold text-slate-800">進行表・タイムテーブル作成の使い方</h2>
+        <ol className="mt-2 list-decimal space-y-1 pl-5">
+          <li>
+            「<strong>基本情報</strong>」でタイトル・開始時刻・目標終了（任意）を入れます。「テンプレートから作る」で定例会議・研修・講演会のひな形を読み込むこともできます。
+          </li>
+          <li>
+            各行に「<strong>プログラム名・内容</strong>」と「<strong>所要時間</strong>」を入れると、開始・終了時刻が自動で計算されます。「＋ 行を追加」で行を増やし、↑↓で並べ替えます。
+          </li>
+          <li>
+            できあがったら「<strong>Excel (.xlsx) で保存</strong>」「テキストでコピー」「印刷する」で出力します。
+          </li>
+        </ol>
+      </div>
+
       <h2 className="text-xl font-bold text-slate-800">タイムテーブル（進行表）作りのポイント</h2>
 
       <div>

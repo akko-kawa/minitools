@@ -1,9 +1,41 @@
+const FAQ: [string, string][] = [
+  [
+    '4月始まり以外（1月始まり・10月始まりなど）の年間カレンダーも作れますか？',
+    'はい。「1. 基本設定」の「開始月」で1月〜12月のどの月からでも始められ、開始月から12ヶ月分のカレンダーを作ります。1月始まりにすると暦年（1月〜12月）のカレンダーになります。設定した期間は開始月の下に表示されます。',
+  ],
+  [
+    '祝日も営業する会社の場合は、どう設定すればいいですか？',
+    '「2. 休日の自動設定」の「祝日の区分」を「出勤」にすると、祝日も出勤日として数えます。ただし、曜日のルールと重なる日は「法定休日 ＞ 法定外休日 ＞ 出勤」の強い方を採用するため、日曜日の祝日は日曜日の区分（例：法定休日）になります。特定の祝日だけ休みにしたい場合は、カレンダーの日付をクリックして個別に切り替えてください。',
+  ],
+  [
+    'ダウンロードしたExcelで出勤日数を修正できますか？',
+    'できます。各月の出勤日数の欄を書き換えると、年間就業日数と、2行目の「1ヶ月平均所定労働日数・時間」が数式で自動的に再計算されます。日付のマスの色を変えただけでは日数は変わらないので、休日を変えたときは、その月の出勤日数もあわせて直してください。日付の変更が多い場合は、このツールで設定し直してから再ダウンロードするほうが確実です。',
+  ],
+  [
+    '作った設定は保存されますか？ 別のパソコンで続きを編集できますか？',
+    '設定（日付ごとの個別設定を含む）は、お使いのブラウザの中（localStorage）に自動で保存され、サーバーには送信しません。同じ端末・同じブラウザで開けば続きから編集できます。別のパソコンや担当者に引き継ぐときは「設定URLをコピー」でURLを送ると、同じカレンダーを開けます。',
+  ],
+]
+
 /** SEO用の解説セクション */
 export default function Guide() {
   const h3 = 'font-bold text-slate-800'
   const td = 'border border-slate-200 px-3 py-2'
   return (
     <section className="space-y-6 rounded-2xl border border-slate-200 bg-white p-5 text-[15px] leading-relaxed text-slate-700 shadow-sm sm:p-8 print:hidden">
+      <div>
+        <h2 className="text-xl font-bold text-slate-800">会社の年間カレンダー作成ツールの使い方</h2>
+        <ol className="mt-2 list-decimal space-y-1 pl-5">
+          <li>「<strong>1. 基本設定</strong>」で対象年度・開始月・タイトル・1日の所定労働時間を入力します。</li>
+          <li>
+            「<strong>2. 休日の自動設定</strong>」で曜日ごとの区分（出勤／法定休／法定外）と祝日の区分、年末年始・夏季休暇を設定します。創立記念日などは、カレンダーの日付をクリックして個別に切り替えます（「3. 日付ごとの個別設定」）。
+          </li>
+          <li>
+            年間就業日数・1ヶ月平均所定労働日数・時間を確認し、「<strong>Excel (.xlsx) をダウンロード</strong>」か「<strong>印刷する（PDF保存）</strong>」で出力します。
+          </li>
+        </ol>
+      </div>
+
       <h2 className="text-xl font-bold text-slate-800">年間勤務カレンダーの作り方と基礎知識</h2>
 
       <div>
@@ -73,6 +105,18 @@ export default function Guide() {
         <p className="mt-2">
           作成した勤務カレンダーは、就業規則の別紙として社内に掲示・配布したり、1年単位の変形労働時間制の労使協定に添付する年間カレンダーのたたき台として活用できます。
         </p>
+      </div>
+
+      <div>
+        <h3 className={h3}>よくある質問（FAQ）</h3>
+        <dl className="mt-2 space-y-3">
+          {FAQ.map(([q, a]) => (
+            <div key={q} className="rounded-xl bg-slate-50 p-3">
+              <dt className="font-bold text-slate-800">Q. {q}</dt>
+              <dd className="mt-1 text-sm">A. {a}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
       <div className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">

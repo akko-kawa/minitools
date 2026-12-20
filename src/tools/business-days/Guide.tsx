@@ -1,8 +1,48 @@
+/** 土日・祝日をはさむ具体例（土日祝休み・初日不算入。ツールの計算結果と一致させること） */
+const WEEKEND_EXAMPLES: [string, string, string][] = [
+  ['締切 2027年1月19日（火）の3営業日前', '2027年1月14日（木）', '1/18(月)→1日目、1/16(土)・1/17(日)を飛ばして1/15(金)→2日目、1/14(木)→3日目'],
+  ['締切 2027年2月16日（火）の3営業日前', '2027年2月10日（水）', '土日と 2/11(木・建国記念の日) を飛ばす'],
+  ['2027年2月5日（金）の5営業日後', '2027年2月15日（月）', '土日2回と 2/11(木・祝) を飛ばす'],
+  ['2027年1月16日（土）の1営業日後', '2027年1月18日（月）', '基準日が休日でも、翌日から数える'],
+]
+
+const FAQ: [string, string][] = [
+  [
+    '「今月」の営業日数を数えると、1日少なく出ます',
+    '初期設定が「初日を含めない（初日不算入）」のため、開始日（1日）を数えずに翌日から数えているためです。例えば2027年2月1日〜2月28日は、初日不算入だと17営業日、「初日を含める」にすると18営業日です（2/11と2/23の祝日を除く）。月の営業日数や勤務日数を数えるときは、「休日・数え方の設定」の「初日の扱い」を「初日を含める」にしてください。',
+  ],
+  [
+    '基準日が土日・祝日のときは、どこから数えますか？',
+    '初日不算入では、基準日が営業日かどうかに関係なく、その翌日から数えます。例えば2027年1月16日（土）の1営業日後は、1月17日（日）を飛ばして1月18日（月）です。「初日を含める」にした場合は、基準日が休日ならその日は数えず、次の営業日が1営業日目になります。',
+  ],
+  [
+    '土曜日も営業している会社や、水曜定休のお店でも使えますか？',
+    'はい。「休日・数え方の設定」の「休みの曜日（タップで切り替え）」で、曜日ごとに休み・営業を切り替えられます。日曜だけ休み、水曜と日曜が休み、のように自由に設定できます。',
+  ],
+  [
+    '計算した条件を取引先や同僚に共有できますか？',
+    '「設定URLをコピー」を押すと、基準日・営業日数や休みの曜日、独自の休業期間などの設定が入ったURLをコピーできます。相手がそのURLを開くと同じ条件で計算されます。日付だけを伝えたいときは「結果をコピー」が便利です。',
+  ],
+]
+
 /** SEO用の解説セクション */
 export default function Guide() {
   const h3 = 'font-bold text-slate-800'
   return (
     <section className="space-y-6 rounded-2xl border border-slate-200 bg-white p-5 text-[15px] leading-relaxed text-slate-700 shadow-sm sm:p-8">
+      <div>
+        <h2 className="text-xl font-bold text-slate-800">営業日計算の使い方</h2>
+        <ol className="mt-2 list-decimal space-y-1 pl-5">
+          <li>「<strong>計算モード</strong>」で「営業日の加算・逆算」（◯営業日後／前は何日？）か「期間内の営業日数」（◯日〜◯日は何営業日？）を選びます。</li>
+          <li>
+            加算・逆算なら「<strong>基準日</strong>」「<strong>営業日数</strong>」「<strong>方向</strong>（後／前）」を、期間なら「開始日」「終了日」を入力します。「よく使う計算」「期間をすばやく選ぶ」のボタンでも入力できます。
+          </li>
+          <li>
+            必要に応じて「<strong>休日・数え方の設定</strong>」で休みの曜日・祝日・年末年始・初日の扱いを変え、結果を確認します。「結果をコピー」「設定URLをコピー」で共有もできます。
+          </li>
+        </ol>
+      </div>
+
       <h2 className="text-xl font-bold text-slate-800">営業日の数え方ガイド</h2>
 
       <div>
@@ -50,6 +90,40 @@ export default function Guide() {
       </div>
 
       <div>
+        <h3 className={h3}>締切の3日前が土曜日のときは？ 土日・祝日をはさむ数え方の具体例</h3>
+        <p>
+          「締切の3日前までに提出」と言われて数えた日が土曜日だった、ということはよくあります。カレンダー上の日数（暦日）で数える「3日前」と、
+          休日を飛ばして数える「<strong>3営業日前</strong>」は別物です。例えば締切が2027年1月19日（火）なら、暦の3日前は1月16日（土）ですが、
+          3営業日前は土日を飛ばして<strong>1月14日（木）</strong>になります。
+        </p>
+        <div className="my-3 overflow-x-auto">
+          <table className="w-full min-w-[480px] border-collapse text-sm">
+            <caption className="mb-1 text-left text-xs text-slate-500">土日祝休み・初日不算入（初期設定）で計算した例</caption>
+            <thead>
+              <tr className="bg-slate-100 text-left">
+                <th className="border border-slate-200 px-3 py-2">数え方</th>
+                <th className="border border-slate-200 px-3 py-2">結果</th>
+                <th className="border border-slate-200 px-3 py-2">飛ばした日・ポイント</th>
+              </tr>
+            </thead>
+            <tbody>
+              {WEEKEND_EXAMPLES.map(([a, b, c]) => (
+                <tr key={a}>
+                  <td className="border border-slate-200 px-3 py-2">{a}</td>
+                  <td className="whitespace-nowrap border border-slate-200 px-3 py-2 font-medium">{b}</td>
+                  <td className="border border-slate-200 px-3 py-2">{c}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          社内ルールなどで「暦の3日前」と決まっていて、その日が休みに当たる場合は、前の営業日（上の例なら1月15日（金））までに済ませておくと安心です。
+          なお、同じ1月19日（火）の3営業日前でも、「初日を含める」に設定すると締切日当日を1日目に数えるため、結果は1月15日（金）になります。どちらの数え方か迷うときは、相手に確認しておきましょう。
+        </p>
+      </div>
+
+      <div>
         <h3 className={h3}>振替休日・国民の休日の扱い</h3>
         <p>
           祝日が日曜日に重なった場合、その後で最も近い祝日でない日が「振替休日」になります。
@@ -89,6 +163,18 @@ export default function Guide() {
           民法第142条では、期間の末日が日曜日・祝日その他の休日に当たり、その日に取引をしない慣習がある場合に限り、期間はその翌日に満了するとしています。
           契約や法令上の期限については、個別の規定が優先されることもあるため、重要な手続きでは必ず契約書や担当窓口でご確認ください。
         </p>
+      </div>
+
+      <div>
+        <h3 className={h3}>よくある質問（FAQ）</h3>
+        <dl className="mt-2 space-y-3">
+          {FAQ.map(([q, a]) => (
+            <div key={q} className="rounded-xl bg-slate-50 p-3">
+              <dt className="font-bold text-slate-800">Q. {q}</dt>
+              <dd className="mt-1 text-sm">A. {a}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
       <div className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">

@@ -26,6 +26,21 @@ export default function Guide() {
 
   return (
     <section className="space-y-6 rounded-2xl border border-slate-200 bg-white p-5 text-[15px] leading-relaxed text-slate-700 shadow-sm sm:p-8 print:hidden">
+      <div>
+        <h2 className="text-xl font-bold text-slate-800">班分けメーカーの使い方</h2>
+        <ol className="mt-2 list-decimal space-y-1 pl-5">
+          <li>
+            「<strong>名簿（1行に1名）</strong>」に名前を貼り付けます。「山田 太郎, 営業部」のように属性を付けると、均等配分に使えます。「サンプルを試す」で動きを確認できます。
+          </li>
+          <li>
+            「<strong>班の数で指定</strong>」か「<strong>1班の人数で指定</strong>」を選びます。必要なら「属性を各班に均等に配分する」や「同じ班にしたくないペアがいます」を設定します。
+          </li>
+          <li>
+            「<strong>🎲 班分けを実行（シャッフル）</strong>」を押し、結果を「Excelで保存」「テキストでコピー」「印刷する」で出力します。
+          </li>
+        </ol>
+      </div>
+
       <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
         <h2 className="font-bold text-emerald-900">🔒 名簿データの取り扱いについて</h2>
         <p className="mt-1 text-sm text-emerald-900">

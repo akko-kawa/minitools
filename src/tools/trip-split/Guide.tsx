@@ -12,6 +12,21 @@ export default function Guide() {
   ]
   return (
     <section className="space-y-6 rounded-2xl border border-slate-200 bg-white p-5 text-[15px] leading-relaxed text-slate-700 shadow-sm sm:p-8 print:hidden">
+      <div>
+        <h2 className="text-xl font-bold text-slate-800">旅行の割り勘・立替精算の使い方</h2>
+        <ol className="mt-2 list-decimal space-y-1 pl-5">
+          <li>
+            「<strong>参加メンバー</strong>」に名前を入れます（「＋ メンバーを追加」で増やせます）。お酒を飲まない人や子どもなど、負担を変えたい人は負担比率を変えます。
+          </li>
+          <li>
+            「<strong>立替・支出リスト</strong>」で「＋ 支出を追加」を押し、項目名・金額・<strong>支払った人（立替者）</strong>・負担する人を入れます。
+          </li>
+          <li>
+            「<strong>💸 精算リスト</strong>」で誰が誰にいくら送るかを確認し、「LINE用テキストをコピー」や「Excel精算書 (.xlsx)」で共有します。
+          </li>
+        </ol>
+      </div>
+
       <h2 className="text-xl font-bold text-slate-800">旅行・遠征の割り勘と立替精算をスムーズにするコツ</h2>
 
       <div>

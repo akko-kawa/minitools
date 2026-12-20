@@ -30,6 +30,21 @@ export default function Guide() {
   ]
   return (
     <section className="space-y-6 rounded-2xl border border-slate-200 bg-white p-5 text-[15px] leading-relaxed text-slate-700 shadow-sm sm:p-8 print:hidden">
+      <div>
+        <h2 className="text-xl font-bold text-slate-800">持ち物リスト＆重さ計算の使い方</h2>
+        <ol className="mt-2 list-decimal space-y-1 pl-5">
+          <li>
+            「<strong>テンプレートから作る</strong>」で旅行・キャンプ・防災リュックのひな形を読み込むか、「＋ 行を追加」で持ち物を入れます。
+          </li>
+          <li>
+            各行に品名・<strong>1個あたりの重さ（g）</strong>・数量を入れると、合計重量が自動で計算されます。重さがわからない物は「定番アイテムの重さ目安からワンタップで追加」から選べます。
+          </li>
+          <li>
+            「バッグの設定」の<strong>目標重量の上限目安</strong>と重量メーターを見ながら荷物を調整し、「🖨 A4チェックリストを印刷・PDF保存」「Excel (.xlsx) で保存」「テキストでコピー（LINE・メモ用）」で残します。
+          </li>
+        </ol>
+      </div>
+
       <h2 className="text-xl font-bold text-slate-800">防災リュック・旅行の荷物を「背負える重さ」にするための基礎知識</h2>
 
       <div>
