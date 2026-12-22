@@ -22,7 +22,7 @@ export const MemberRow = memo(function MemberRow({ member: m, index, label, canD
     <div className="rounded-xl border border-slate-200 bg-white p-3">
       <div className="flex items-center gap-2">
         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal-100 text-sm font-bold text-teal-800">{index + 1}</span>
-        <input value={m.name} maxLength={30} onChange={(e) => onChange(m.id, { name: e.target.value })} placeholder={label} aria-label="メンバー名" className={`${field} flex-1`} />
+        <input value={m.name} maxLength={30} onChange={(e) => onChange(m.id, { name: e.target.value })} placeholder={label} aria-label="メンバー名" className={`${field} min-w-0 flex-1`} />
         <button type="button" onClick={() => onDelete(m.id)} disabled={!canDelete} className={del} aria-label={`${label}を削除`}>
           削除
         </button>

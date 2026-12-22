@@ -24,6 +24,8 @@ import {
 } from './calc'
 import CustomPeriodsEditor from './CustomPeriodsEditor'
 import Guide from './Guide'
+import ToolDates from '../../components/ToolDates'
+import ToolSupplement from '../../components/ToolSupplement'
 import MiniCalendar, { CalendarLegend, monthsToShow } from './MiniCalendar'
 import { TAB_OPTIONS, defaultForm, parseForm, toSearchParams, type Direction, type FormState } from './state'
 
@@ -177,6 +179,7 @@ export default function BusinessDaysPage() {
     <div className="space-y-6">
       <header>
         <h1 className="text-2xl font-bold leading-tight">{TITLE}</h1>
+        <ToolDates toolId="business-days" />
         <p className="mt-2 text-sm text-slate-500">
           土日・祝日（振替休日を含む）を除いて「◯営業日後」の日付や、期間内の営業日数を計算します。定休日や年末年始の設定もできます。
         </p>
@@ -467,6 +470,8 @@ export default function BusinessDaysPage() {
             ))}
         </div>
       </section>
+
+      <ToolSupplement toolId="business-days" />
 
       <Guide />
 

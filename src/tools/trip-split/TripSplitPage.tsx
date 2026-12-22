@@ -7,6 +7,8 @@ import { usePageMeta } from '../../hooks/usePageMeta'
 import { downloadBlob, XLSX_MIME } from '../../lib/download'
 import { copyText } from '../../lib/exportSvgPng'
 import Guide from './Guide'
+import ToolDates from '../../components/ToolDates'
+import ToolSupplement from '../../components/ToolSupplement'
 import {
   MAX_EVENTS,
   MAX_EXPENSES,
@@ -226,6 +228,7 @@ export default function TripSplitPage() {
     <div className="space-y-6 print:space-y-0">
       <header className="print:hidden">
         <h1 className="text-2xl font-bold leading-tight">{TITLE}</h1>
+        <ToolDates toolId="trip-split" />
         <p className="mt-2 text-sm text-slate-500">
           誰がいくら立て替えたかを入れるだけで、全員の貸し借りを<b>最小回数の送金</b>で精算。1人で使えば推し活遠征・一人旅の予算管理になります。
         </p>
@@ -324,7 +327,7 @@ export default function TripSplitPage() {
               {r.personal ? '👤 個人予算管理モード（推し活遠征・一人旅向け）' : '👥 グループ予算＆立替精算モード'}
             </span>
           </div>
-          <div className="grid gap-2 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
             {ev.members.map((m, i) => (
               <MemberRow key={m.id} member={m} index={i} label={r.labels.get(m.id)!} canDelete={ev.members.length > 1} showWeight={!r.personal} onChange={changeMember} onDelete={deleteMember} />
             ))}
@@ -648,6 +651,8 @@ export default function TripSplitPage() {
           ))}
         </div>
       </section>
+
+      <ToolSupplement toolId="trip-split" />
 
       <Guide />
 

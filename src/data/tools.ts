@@ -42,7 +42,7 @@ export const tools: Tool[] = [
     icon: '🪑',
     tags: ['会議室', 'セミナー', '収容人数', '座席配置', '長机', 'レイアウト'],
     component: lazyPage(() => import('../tools/venue-layout/VenueLayoutPage')),
-    updatedAt: '2026-12-20',
+    updatedAt: '2026-12-22',
     publishedAt: '2026-11-30',
   },
   {
@@ -55,7 +55,7 @@ export const tools: Tool[] = [
     icon: '📅',
     tags: ['営業日', '祝日', '締切', '納期', '期限', '逆算', '何日後', '土日祝'],
     component: lazyPage(() => import('../tools/business-days/BusinessDaysPage')),
-    updatedAt: '2026-12-20',
+    updatedAt: '2026-12-22',
     publishedAt: '2026-11-30',
   },
   {
@@ -68,7 +68,7 @@ export const tools: Tool[] = [
     icon: '🗓️',
     tags: ['勤務カレンダー', '年間カレンダー', '就業日数', '所定労働時間', '法定休日', 'Excel', '会社カレンダー', '年間休日'],
     component: lazyPage(() => import('../tools/work-calendar/WorkCalendarPage')),
-    updatedAt: '2026-12-20',
+    updatedAt: '2026-12-22',
     publishedAt: '2026-11-30',
   },
   {
@@ -81,7 +81,7 @@ export const tools: Tool[] = [
     icon: '👥',
     tags: ['班分け', 'グループ分け', 'チーム分け', 'ランダム', 'シャッフル', '研修', 'ワークショップ', '名簿', 'Excel'],
     component: lazyPage(() => import('../tools/group-maker/GroupMakerPage')),
-    updatedAt: '2026-12-20',
+    updatedAt: '2026-12-22',
     publishedAt: '2026-11-30',
   },
   {
@@ -94,7 +94,7 @@ export const tools: Tool[] = [
     icon: '🎂',
     tags: ['和暦', '西暦', '年齢', '早見表', '卒業年度', '入学年度', '履歴書', '学歴', '干支', '早生まれ', '生年月日', '一括変換', 'Excel'],
     component: lazyPage(() => import('../tools/wareki-age/WarekiAgePage')),
-    updatedAt: '2026-12-20',
+    updatedAt: '2026-12-22',
     publishedAt: '2026-11-30',
   },
   {
@@ -107,7 +107,7 @@ export const tools: Tool[] = [
     icon: '⏱️',
     tags: ['タイムテーブル', '進行表', '式次第', 'タイムスケジュール', '会議', '研修', 'ワークショップ', 'イベント', 'Excel'],
     component: lazyPage(() => import('../tools/timetable/TimetablePage')),
-    updatedAt: '2026-12-20',
+    updatedAt: '2026-12-22',
     publishedAt: '2026-11-30',
   },
   {
@@ -120,7 +120,7 @@ export const tools: Tool[] = [
     icon: '🔋',
     tags: ['ポータブル電源', 'モバイルバッテリー', '稼働時間', '電気代', '消費電力', '停電', '防災', 'キャンプ', '車中泊', 'mAh', 'Wh', 'Excel', 'シミュレーター'],
     component: lazyPage(() => import('../tools/power-simulator/PowerSimulatorPage')),
-    updatedAt: '2026-12-20',
+    updatedAt: '2026-12-22',
     publishedAt: '2026-12-01',
   },
   {
@@ -133,7 +133,7 @@ export const tools: Tool[] = [
     icon: '🎒',
     tags: ['防災リュック', '非常持ち出し袋', '持ち物リスト', 'チェックリスト', '重さ', '旅行', 'パッキング', 'キャンプ', '防災グッズ', '避難', 'Excel'],
     component: lazyPage(() => import('../tools/packing-weight/PackingWeightPage')),
-    updatedAt: '2026-12-20',
+    updatedAt: '2026-12-22',
     publishedAt: '2026-12-01',
   },
   {
@@ -146,7 +146,7 @@ export const tools: Tool[] = [
     icon: '💸',
     tags: ['割り勘', '立替', '精算', '旅行', '遠征', '推し活', 'オフ会', '幹事', 'キャンプ', 'BBQ', '傾斜', '予算', 'PayPay', 'LINE', 'Excel', '最小回数'],
     component: lazyPage(() => import('../tools/trip-split/TripSplitPage')),
-    updatedAt: '2026-12-20',
+    updatedAt: '2026-12-22',
     publishedAt: '2026-12-01',
   },
   {
@@ -159,6 +159,7 @@ export const tools: Tool[] = [
     icon: '🌏',
     tags: ['世界時計', '時差', '時差計算', '現地時間', '日本時間', 'サマータイム', '夏時間', 'タイムゾーン', '海外', '旅行', 'リモートワーク', '会議', 'ニューヨーク', 'ロンドン', 'ハワイ'],
     component: lazyPage(() => import('../tools/world-clock/WorldClockPage')),
+    updatedAt: '2026-12-22',
     publishedAt: '2026-12-12',
   },
   {
@@ -171,7 +172,7 @@ export const tools: Tool[] = [
     icon: '🧧',
     tags: ['お年玉', '新札', 'ピン札', '両替', '金種', '枚数', '相場', 'ポチ袋', 'お正月', '年末年始', '総額'],
     component: lazyPage(() => import('../tools/otoshidama/OtoshidamaPage')),
-    updatedAt: '2026-12-20',
+    updatedAt: '2026-12-22',
     publishedAt: '2026-12-20',
   },
 ]

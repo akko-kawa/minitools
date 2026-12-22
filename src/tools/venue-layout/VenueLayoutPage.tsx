@@ -9,6 +9,8 @@ import { usePageMeta } from '../../hooks/usePageMeta'
 import { copyText, downloadSvgAsPng } from '../../lib/exportSvgPng'
 import { capacitySummary, computeLayout } from './calc'
 import Guide from './Guide'
+import ToolDates from '../../components/ToolDates'
+import ToolSupplement from '../../components/ToolSupplement'
 import LayoutDiagram from './LayoutDiagram'
 import {
   DEFAULT_FORM,
@@ -143,6 +145,7 @@ export default function VenueLayoutPage() {
     <div className="space-y-6 pb-20 lg:pb-0">
       <header>
         <h1 className="text-2xl font-bold leading-tight">{TITLE}</h1>
+        <ToolDates toolId="venue-layout" />
         <p className="mt-2 text-sm text-slate-500">
           部屋の広さとレイアウト形式を選ぶと、収容人数と机・椅子の数を自動計算し、縮尺どおりの配置図を描きます。
         </p>
@@ -298,6 +301,8 @@ export default function VenueLayoutPage() {
             ))}
         </div>
       </section>
+
+      <ToolSupplement toolId="venue-layout" />
 
       <Guide />
 

@@ -1,8 +1,10 @@
 import type { ComponentType } from 'react'
 import About from '../pages/About'
 import Contact from '../pages/Contact'
+import Guides from '../pages/Guides'
 import Home from '../pages/Home'
 import Privacy from '../pages/Privacy'
+import { guides } from './guides'
 import { tools } from './tools'
 
 /**
@@ -21,7 +23,7 @@ export interface SiteRoute {
 }
 
 export const routes: SiteRoute[] = [
-  { path: '/', component: Home, lastmod: '2026-12-12', changefreq: 'weekly', priority: '1.0' },
+  { path: '/', component: Home, lastmod: '2026-12-22', changefreq: 'weekly', priority: '1.0' },
   ...tools.map(
     (t): SiteRoute => ({
       path: t.path,
@@ -31,7 +33,23 @@ export const routes: SiteRoute[] = [
       priority: '0.8',
     }),
   ),
-  { path: '/about', component: About, lastmod: '2026-12-12', changefreq: 'yearly', priority: '0.3' },
+  {
+    path: '/guides',
+    component: Guides,
+    lastmod: guides.map((g) => g.updatedAt ?? g.publishedAt).sort().reverse()[0],
+    changefreq: 'weekly',
+    priority: '0.6',
+  },
+  ...guides.map(
+    (g): SiteRoute => ({
+      path: g.path,
+      component: g.component,
+      lastmod: g.updatedAt ?? g.publishedAt,
+      changefreq: 'monthly',
+      priority: '0.7',
+    }),
+  ),
+  { path: '/about', component: About, lastmod: '2026-12-22', changefreq: 'yearly', priority: '0.3' },
   { path: '/privacy', component: Privacy, lastmod: '2026-12-12', changefreq: 'yearly', priority: '0.3' },
   { path: '/contact', component: Contact, lastmod: '2026-12-12', changefreq: 'yearly', priority: '0.3' },
 ]

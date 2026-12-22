@@ -7,6 +7,8 @@ import { usePageMeta } from '../../hooks/usePageMeta'
 import { copyText } from '../../lib/exportSvgPng'
 import CityCard from './CityCard'
 import Guide from './Guide'
+import ToolDates from '../../components/ToolDates'
+import ToolSupplement from '../../components/ToolSupplement'
 import { WEEK_JA, fullLabel, hm, isDaytime, utcLabel, offsetMinutes, ymd, zonedParts, zonedToUtc } from './tz'
 import { CITIES, DEFAULT_IDS, HOME, HOME_ID, MAX_CITIES, REGIONS, cityById, searchCities, type City } from './zones'
 
@@ -178,6 +180,7 @@ export default function WorldClockPage() {
     <div className="space-y-6">
       <header>
         <h1 className="text-2xl font-bold leading-tight">{TITLE}</h1>
+        <ToolDates toolId="world-clock" />
         <p className="mt-2 text-sm text-slate-500">
           日本と世界の主要都市の現在時刻・時差をひと目で確認。日時を指定すれば「日本の◯時は現地の何時？」もすぐに変換できます。サマータイム（夏時間）も自動で反映されます。
         </p>
@@ -369,6 +372,8 @@ export default function WorldClockPage() {
           ))}
         </div>
       </section>
+
+      <ToolSupplement toolId="world-clock" />
 
       <Guide />
 

@@ -8,6 +8,8 @@ import { downloadBlob, XLSX_MIME } from '../../lib/download'
 import { copyText } from '../../lib/exportSvgPng'
 import { BatteryCard, DeviceCard } from './Cards'
 import Guide from './Guide'
+import ToolDates from '../../components/ToolDates'
+import ToolSupplement from '../../components/ToolSupplement'
 import {
   BATTERY_PRESETS,
   DEVICE_PRESETS,
@@ -128,6 +130,7 @@ export default function PowerSimulatorPage() {
     <div className="space-y-6 print:space-y-0">
       <header className="print:hidden">
         <h1 className="text-2xl font-bold leading-tight">{TITLE}</h1>
+        <ToolDates toolId="power-simulator" />
         <p className="mt-2 text-sm text-slate-500">
           手持ちのバッテリーで家電が何時間動くか、停電時に何日もつかを計算。同じ家電の普段の電気代もまとめてわかります。
         </p>
@@ -413,6 +416,8 @@ export default function PowerSimulatorPage() {
           ))}
         </div>
       </section>
+
+      <ToolSupplement toolId="power-simulator" />
 
       <Guide />
 

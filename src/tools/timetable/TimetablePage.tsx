@@ -6,6 +6,8 @@ import { usePageMeta } from '../../hooks/usePageMeta'
 import { downloadBlob, XLSX_MIME } from '../../lib/download'
 import { copyText } from '../../lib/exportSvgPng'
 import Guide from './Guide'
+import ToolDates from '../../components/ToolDates'
+import ToolSupplement from '../../components/ToolSupplement'
 import { MAX_ROWS, computeTimes, dateLabel, fmtDur, fmtTime, newRow, sanitize, targetDiff, timetableText, type Row, type Timetable } from './model'
 import RowCard, { type RowAction } from './RowCard'
 import { TEMPLATES } from './templates'
@@ -132,6 +134,7 @@ export default function TimetablePage() {
     <div className="space-y-6 print:space-y-0">
       <header className="print:hidden">
         <h1 className="text-2xl font-bold leading-tight">{TITLE}</h1>
+        <ToolDates toolId="timetable" />
         <p className="mt-2 text-sm text-slate-500">所要時間を入れるだけで、開始・終了時刻を自動計算。並べ替えても時刻がすぐに再計算されます。</p>
         <p className="mt-3 flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-900">
           <span aria-hidden="true">🔒</span>
@@ -328,6 +331,8 @@ export default function TimetablePage() {
           ))}
         </div>
       </section>
+
+      <ToolSupplement toolId="timetable" />
 
       <Guide />
 

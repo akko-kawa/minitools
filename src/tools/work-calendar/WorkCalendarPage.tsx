@@ -22,6 +22,8 @@ import {
   type WorkSettings,
 } from './calc'
 import Guide from './Guide'
+import ToolDates from '../../components/ToolDates'
+import ToolSupplement from '../../components/ToolSupplement'
 import SheetPreview from './SheetPreview'
 import { loadSaved, parseSettings, saveLocal, toSearchParams } from './state'
 
@@ -147,6 +149,7 @@ export default function WorkCalendarPage() {
     <div className="space-y-6 print:space-y-0">
       <header className="print:hidden">
         <h1 className="text-2xl font-bold leading-tight">{TITLE}</h1>
+        <ToolDates toolId="work-calendar" />
         <p className="mt-2 text-sm text-slate-500">
           曜日・祝日のルールで休日を一括設定し、日付をクリックして個別に調整。年間就業日数や平均所定労働時間を自動計算し、A4縦1枚のExcel・印刷用カレンダーを作成します。
         </p>
@@ -373,6 +376,8 @@ export default function WorkCalendarPage() {
             ))}
         </div>
       </section>
+
+      <ToolSupplement toolId="work-calendar" />
 
       <Guide />
 

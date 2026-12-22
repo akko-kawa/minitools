@@ -9,6 +9,8 @@ import { usePageMeta } from '../../hooks/usePageMeta'
 import { downloadBlob, XLSX_MIME } from '../../lib/download'
 import { copyText } from '../../lib/exportSvgPng'
 import Guide from './Guide'
+import ToolDates from '../../components/ToolDates'
+import ToolSupplement from '../../components/ToolSupplement'
 import {
   NAMING_OPTIONS,
   NO_ATTR,
@@ -175,6 +177,7 @@ export default function GroupMakerPage() {
     <div className="space-y-6">
       <header className="print:hidden">
         <h1 className="text-2xl font-bold leading-tight">{TITLE}</h1>
+        <ToolDates toolId="group-maker" />
         <p className="mt-2 text-sm text-slate-500">
           名簿を貼り付けて、班の数か1班の人数を決めるだけ。男女や部署などの属性を均等に分けたり、NGペアを指定したりもできます。
         </p>
@@ -499,6 +502,8 @@ export default function GroupMakerPage() {
             ))}
         </div>
       </section>
+
+      <ToolSupplement toolId="group-maker" />
 
       <Guide />
 

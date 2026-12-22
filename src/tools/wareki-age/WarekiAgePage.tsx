@@ -8,6 +8,8 @@ import { usePageMeta } from '../../hooks/usePageMeta'
 import { copyText } from '../../lib/exportSvgPng'
 import BulkTab from './BulkTab'
 import Guide from './Guide'
+import ToolDates from '../../components/ToolDates'
+import ToolSupplement from '../../components/ToolSupplement'
 import PersonalTab from './PersonalTab'
 import TableTab from './TableTab'
 
@@ -50,6 +52,7 @@ export default function WarekiAgePage() {
     <div className="space-y-6">
       <header>
         <h1 className="text-2xl font-bold leading-tight">{TITLE}</h1>
+        <ToolDates toolId="wareki-age" />
         <p className="mt-2 text-sm text-slate-500">
           生年月日から和暦・年齢・干支・早生まれ・入学卒業年度を計算。明治〜令和の早見表や、名簿の生年月日の一括変換（Excel出力）もできます。
         </p>
@@ -86,6 +89,8 @@ export default function WarekiAgePage() {
             ))}
         </div>
       </section>
+
+      <ToolSupplement toolId="wareki-age" />
 
       <Guide />
 

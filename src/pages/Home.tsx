@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import AdSlot from '../components/AdSlot'
+import GuideCard from '../components/GuideCard'
 import ToolCard from '../components/ToolCard'
 import { site } from '../config/site'
+import { guides } from '../data/guides'
 import { categories, tools, type CategoryId } from '../data/tools'
 import { usePageMeta } from '../hooks/usePageMeta'
 
@@ -93,6 +95,21 @@ export default function Home() {
             {keyword ? '該当するツールが見つかりませんでした。' : 'このカテゴリのツールは準備中です。お楽しみに！'}
           </p>
         )}
+      </section>
+
+      <section aria-label="読み物" className="space-y-3">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 className="text-lg font-bold text-slate-800">読み物</h2>
+          <Link to="/guides" className="text-sm text-teal-700 underline">
+            すべて見る
+          </Link>
+        </div>
+        <p className="text-sm text-slate-500">ツールで実際に計算した例と図表で、仕事の段取りに役立つ考え方を解説しています。</p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {guides.map((g) => (
+            <GuideCard key={g.slug} guide={g} />
+          ))}
+        </div>
       </section>
 
       <AdSlot slot="home-bottom" label="広告（トップ下部）" />

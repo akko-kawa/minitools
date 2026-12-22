@@ -8,6 +8,8 @@ import { usePageMeta } from '../../hooks/usePageMeta'
 import { BILLS, COINS, DENOMINATION_LABEL, cashText } from '../../lib/cash'
 import { copyText } from '../../lib/exportSvgPng'
 import Guide from './Guide'
+import ToolDates from '../../components/ToolDates'
+import ToolSupplement from '../../components/ToolSupplement'
 import {
   GRADES,
   MAX_AMOUNT,
@@ -107,6 +109,7 @@ export default function OtoshidamaPage() {
     <div className="space-y-6 print:space-y-0">
       <header className="print:hidden">
         <h1 className="text-2xl font-bold leading-tight">{TITLE}</h1>
+        <ToolDates toolId="otoshidama" />
         <p className="mt-2 text-sm text-slate-500">
           渡す相手の学年と人数を選ぶと、お年玉の総額と、銀行で用意する新札の枚数がすぐにわかります。金額は自由に変えられます。
         </p>
@@ -290,6 +293,8 @@ export default function OtoshidamaPage() {
           ))}
         </div>
       </section>
+
+      <ToolSupplement toolId="otoshidama" />
 
       <Guide />
 

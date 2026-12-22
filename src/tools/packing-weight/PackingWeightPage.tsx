@@ -8,6 +8,8 @@ import { usePageMeta } from '../../hooks/usePageMeta'
 import { downloadBlob, XLSX_MIME } from '../../lib/download'
 import { copyText } from '../../lib/exportSvgPng'
 import Guide from './Guide'
+import ToolDates from '../../components/ToolDates'
+import ToolSupplement from '../../components/ToolSupplement'
 import ItemRow, { type RowAction } from './ItemRow'
 import {
   LIMIT_PRESETS,
@@ -199,6 +201,7 @@ export default function PackingWeightPage() {
     <div className="space-y-6 print:space-y-0">
       <header className="print:hidden">
         <h1 className="text-2xl font-bold leading-tight">{TITLE}</h1>
+        <ToolDates toolId="packing-weight" />
         <p className="mt-2 text-sm text-slate-500">持ち物を入れるだけで合計重量を自動計算。重すぎないか、必須だけならどこまで軽くなるかがひと目でわかります。</p>
         <div className="mt-3 space-y-2 text-sm">
           <p className="flex items-start gap-2 rounded-xl border border-sky-200 bg-sky-50 px-3 py-2 text-sky-900">
@@ -537,6 +540,8 @@ export default function PackingWeightPage() {
           ))}
         </div>
       </section>
+
+      <ToolSupplement toolId="packing-weight" />
 
       <Guide />
 

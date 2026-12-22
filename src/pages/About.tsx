@@ -5,8 +5,8 @@ import { usePageMeta } from '../hooks/usePageMeta'
 
 export default function About() {
   usePageMeta({
-    title: 'このサイトについて・免責事項',
-    description: `${site.name}の概要と免責事項、著作権、リンクについて。`,
+    title: 'このサイトについて・運営者・免責事項',
+    description: `${site.name}の概要、運営者、サイトを作った理由、計算の確認方法と更新方針、免責事項・著作権・リンクについて。`,
   })
 
   return (
@@ -28,6 +28,60 @@ export default function About() {
           </Link>
           からお寄せください。
         </p>
+      </section>
+
+      <section id="operator">
+        <h2>運営者について</h2>
+        <p>
+          {site.name}は、個人で運営しています。会社や団体が運営するサイトではありません。
+          ご連絡は
+          <Link to="/contact" className="text-teal-700 underline">
+            お問い合わせページ
+          </Link>
+          のフォームからお願いします。
+        </p>
+      </section>
+
+      <section id="why">
+        <h2>このサイトを作った理由</h2>
+        <p>
+          名簿の班分けや生年月日の変換、立て替えの精算のように、人の名前やお金が関わる作業をネット上の無料ツールで済ませようとすると、
+          「入力した内容がどこかのサーバーに送られるのでは」という不安がありました。
+        </p>
+        <p>
+          そこで、計算・作図・ファイルの作成をすべてお使いの端末のブラウザの中で行い、入力した内容を外部に送信しないツールを作ることにしました。
+          このサイトのツールは、入力した内容をサーバーに送りません。名簿などの個人情報になりうるものは、URLにも端末にも保存しません（設定値などを端末内に保存するツールでは、その旨を各ページに書いています）。
+        </p>
+      </section>
+
+      <section id="policy">
+        <h2>計算の確認方法と更新方針</h2>
+        <ul>
+          <li>
+            <strong>計算の前提をページに書きます。</strong>各ツールの解説には計算方法・前提条件を、
+            <Link to="/guides" className="text-teal-700 underline">
+              読み物
+            </Link>
+            には計算に使った条件をすべて書いています。同じ条件をツールに入れれば、同じ結果を確かめられます。
+          </li>
+          <li>
+            <strong>祝日のデータ：</strong>日本の祝日は、公開されている祝日データ（ライブラリ「holiday_jp」、1970〜2050年）を使って判定しています。
+            内閣府が翌年の祝日を公表する前の年の春分の日・秋分の日は、計算上の予想日です。
+          </li>
+          <li>
+            <strong>変わりうる情報：</strong>法令・統計・料金など変わりうる情報は、公的機関などの出典へのリンクと、確認した日付をあわせて載せます。
+          </li>
+          <li>
+            <strong>誤りの報告を受けたら：</strong>
+            <Link to="/contact" className="text-teal-700 underline">
+              お問い合わせ
+            </Link>
+            で計算や記載の誤りのご報告をいただいたら、内容を確認して修正し、そのページの「最終更新日」を更新します。
+          </li>
+          <li>
+            <strong>最終更新日：</strong>各ツール・読み物の「最終更新日」は、実際に内容を更新した日だけを表示しています。
+          </li>
+        </ul>
       </section>
 
       <section id="disclaimer">
