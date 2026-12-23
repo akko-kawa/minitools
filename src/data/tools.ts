@@ -175,6 +175,18 @@ export const tools: Tool[] = [
     updatedAt: '2026-12-22',
     publishedAt: '2026-12-20',
   },
+  {
+    id: 'facility-calendar',
+    title: '休館日カレンダー作成',
+    description:
+      '定休日・祝日・年末年始を設定して、休館日入りの月間カレンダーを作成。祝日と重なったときの振替、休みの日の文字と色の変更、午前・午後・夜間などの区分に対応し、A4横1枚で印刷できるExcelを出力します。',
+    category: 'event',
+    path: '/tools/facility-calendar',
+    icon: '🏛️',
+    tags: ['休館日', '定休日', '月間カレンダー', '予定表', '施設', '公民館', '会議室', '利用状況', '祝日', 'A4横', 'Excel', '印刷'],
+    component: lazyPage(() => import('../tools/facility-calendar/FacilityCalendarPage')),
+    publishedAt: '2026-12-23',
+  },
 ]
 
 export function getCategoryLabel(id: CategoryId): string {
