@@ -3,7 +3,7 @@
  * exceljs 本体は大きいので、呼び出し側で動的 import したモジュールを渡す。
  *
  * シートの並び（A〜H列）
- *   出力日・担当者名（右寄せ。入れた分だけ）→ タイトル（A:H結合）→ 館・施設・利用月（A=見出し、B〜=値）
+ *   出力日・担当者名（右寄せ。入れた分だけ）→ タイトル（A:H結合）→ 施設名・場所・対象月（A=見出し、B〜=値）
  *   → 曜日（A=「曜日」、B〜H=日〜土）→ 週ごとに「日付行＋区分の行」
  */
 import type * as ExcelJSTypes from 'exceljs'
@@ -86,7 +86,7 @@ export async function buildFacilityCalendarXlsx(ExcelJS: ExcelJSModule, s: Setti
     Object.assign(ws.getCell(titleRow, 1), { value: titleOf(s), font: { ...base, size: 16, bold: true }, alignment: center })
     ws.getRow(titleRow).height = h.title
 
-    // 館・施設・利用月（未入力の項目は行ごと出さない）
+    // 施設名・場所・対象月（未入力の項目は行ごと出さない）
     info.forEach(([k, v], i) => {
       const r = titleRow + 1 + i
       ws.getRow(r).height = h.info

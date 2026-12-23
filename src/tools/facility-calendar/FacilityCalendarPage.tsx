@@ -308,11 +308,11 @@ export default function FacilityCalendarPage() {
                 </button>
               ))}
             </div>
-            <Field label={`${s.facilityLabel.trim() || DEFAULT_FACILITY_LABEL}の名前（任意）`}>
-              <input type="text" value={s.facility} maxLength={40} placeholder="例：〇〇地域交流センター" onChange={(e) => patch({ facility: e.target.value })} className={input} />
+            <Field label={`${s.facilityLabel.trim() || DEFAULT_FACILITY_LABEL}（任意）`}>
+              <input type="text" value={s.facility} maxLength={40} placeholder="例：〇〇センター・〇〇教室" onChange={(e) => patch({ facility: e.target.value })} className={input} />
             </Field>
-            <Field label={`${s.roomLabel.trim() || DEFAULT_ROOM_LABEL}の名前（任意）`}>
-              <input type="text" value={s.room} maxLength={40} placeholder="例：ホール" onChange={(e) => patch({ room: e.target.value })} className={input} />
+            <Field label={`${s.roomLabel.trim() || DEFAULT_ROOM_LABEL}（任意）`}>
+              <input type="text" value={s.room} maxLength={40} placeholder="例：ホール・第1会議室" onChange={(e) => patch({ room: e.target.value })} className={input} />
             </Field>
           </Panel>
 
@@ -489,7 +489,7 @@ export default function FacilityCalendarPage() {
                 <input type="text" aria-label="1つ目の見出しの言葉" value={s.facilityLabel} maxLength={10} placeholder={DEFAULT_FACILITY_LABEL} onChange={(e) => patch({ facilityLabel: e.target.value })} className={input} />
                 <input type="text" aria-label="2つ目の見出しの言葉" value={s.roomLabel} maxLength={10} placeholder={DEFAULT_ROOM_LABEL} onChange={(e) => patch({ roomLabel: e.target.value })} className={input} />
               </div>
-              <p className="mt-1 text-xs text-slate-500">例：「館」を「会場」、「施設」を「部屋」に。</p>
+              <p className="mt-1 text-xs text-slate-500">例：「施設名」を「店舗名」「教室名」、「場所」を「部屋」「会場」に。</p>
             </div>
             <div>
               <span className="mb-1 block text-sm font-medium text-slate-600">右上の担当者欄（任意・名前は保存されません）</span>
@@ -667,7 +667,7 @@ export default function FacilityCalendarPage() {
             </button>
           </div>
           <p className="text-xs leading-relaxed text-slate-500">
-            Excelは1か月が1シートで、A4（{s.orientation === 'portrait' ? '縦' : '横'}）1枚に収まる印刷設定が入っています。入力内容はサーバーに送信されません。設定はこの端末のブラウザ（localStorage）に保存されますが、担当者の名前は保存しません。設定URLにも館・施設・担当者の名前は入りません。
+            Excelは1か月が1シートで、A4（{s.orientation === 'portrait' ? '縦' : '横'}）1枚に収まる印刷設定が入っています。入力内容はサーバーに送信されません。設定はこの端末のブラウザ（localStorage）に保存されますが、担当者の名前は保存しません。設定URLにも施設名・場所・担当者の名前は入りません。
           </p>
         </div>
       </div>

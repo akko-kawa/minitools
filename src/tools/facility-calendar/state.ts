@@ -106,7 +106,7 @@ export function toSearchParams(s: Settings, forUrl: boolean): URLSearchParams {
   if (s.authorLabel !== AUTHOR_LABELS[0]) sp.set('al', s.authorLabel)
   if (!s.showHolidayName) sp.set('hn', '0')
   if (s.title.trim()) sp.set('t', s.title)
-  // 見出しの言葉（「館」「施設」など）は名前ではないので URL にも入れる
+  // 見出しの言葉（「施設名」「場所」など）は名前ではないので URL にも入れる
   if (s.facilityLabel !== DEFAULT_FACILITY_LABEL) sp.set('fl', s.facilityLabel)
   if (s.roomLabel !== DEFAULT_ROOM_LABEL) sp.set('rl', s.roomLabel)
   if (!forUrl) {

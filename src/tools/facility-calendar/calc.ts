@@ -36,7 +36,7 @@ export interface Settings {
   title: string
   facility: string
   room: string
-  /** 見出しの言葉（初期値「館」「施設」） */
+  /** 見出しの言葉（初期値「施設名」「場所」） */
   facilityLabel: string
   roomLabel: string
   author: string
@@ -69,8 +69,8 @@ export interface Settings {
 export const ALL_WEEKS = [1, 2, 3, 4, 5]
 export const MAX_SLOTS = 6
 export const DEFAULT_TITLE = '施設利用状況表'
-export const DEFAULT_FACILITY_LABEL = '館'
-export const DEFAULT_ROOM_LABEL = '施設'
+export const DEFAULT_FACILITY_LABEL = '施設名'
+export const DEFAULT_ROOM_LABEL = '場所'
 /** 1回で作れる最大の月数 */
 export const MAX_MONTHS = 24
 export const COUNT_PRESETS = [1, 3, 12] as const
@@ -159,7 +159,7 @@ export function infoLines(s: Settings, y: number, m: number): [string, string][]
   const rows: [string, string][] = []
   if (s.facility.trim()) rows.push([s.facilityLabel.trim() || DEFAULT_FACILITY_LABEL, s.facility.trim()])
   if (s.room.trim()) rows.push([s.roomLabel.trim() || DEFAULT_ROOM_LABEL, s.room.trim()])
-  rows.push(['利用月', monthLabel(s, y, m)])
+  rows.push(['対象月', monthLabel(s, y, m)])
   return rows
 }
 
@@ -281,7 +281,7 @@ export const printableHeight = (o: Settings['orientation']) => (o === 'portrait'
 
 /**
  * A4 1枚に収める行の高さ（pt）。Excel と印刷プレビューで共通に使う。
- * 並び：右上の出力日・担当者（metaCount行）→ タイトル → 館・施設・利用月（infoCount行）→ 曜日 → 週ごとの行
+ * 並び：右上の出力日・担当者（metaCount行）→ タイトル → 施設名・場所・対象月（infoCount行）→ 曜日 → 週ごとの行
  */
 export function rowHeights(metaCount: number, infoCount: number, weeks: number, slots: number, o: Settings['orientation']) {
   const avail = printableHeight(o)
