@@ -236,11 +236,12 @@ export function autoType(iso: string, s: Settings): DayType {
 
 export const dayType = (iso: string, s: Settings): DayType => s.overrides[iso] ?? autoType(iso, s)
 
-/** 日付に type を設定する。ルールどおりなら個別設定を消し、同じ種類をもう一度塗ったらルールに戻す */
-export function paint(iso: string, type: DayType, s: Settings): Settings['overrides'] {
+/** 日付を押したとき：その種類の休み ⇔ 開館 を切り替える。ルールどおりに戻った日は個別設定を消す */
+export function toggleDay(iso: string, type: RestType, s: Settings): Settings['overrides'] {
+  const target: DayType = dayType(iso, s) === type ? 'open' : type
   const next = { ...s.overrides }
-  if (next[iso] === type || autoType(iso, s) === type) delete next[iso]
-  else next[iso] = type
+  if (autoType(iso, s) === target) delete next[iso]
+  else next[iso] = target
   return next
 }
 

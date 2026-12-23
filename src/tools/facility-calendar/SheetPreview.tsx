@@ -72,7 +72,7 @@ export default function SheetPreview({ settings: s, year, month, onPick }: Props
         </thead>
         {weeks.map((week, wi) => (
           <tbody key={wi}>
-            <tr className="h-8 print:h-(--h)" style={rowH(h.date)}>
+            <tr className="h-8 lg:h-7 print:h-(--h)" style={rowH(h.date)}>
               <td className={cell} />
               {week.map((iso, i) => {
                 if (!iso) return <td key={i} className={cell} />
@@ -94,7 +94,7 @@ export default function SheetPreview({ settings: s, year, month, onPick }: Props
                         type="button"
                         onClick={() => onPick(iso)}
                         aria-label={`${formatJa(iso)}${hol ? ` ${hol}` : ''}：${t === 'open' ? '開館' : s.styles[t].text || '休み'}`}
-                        className="relative block h-8 w-full overflow-hidden whitespace-nowrap hover:bg-teal-100/60 focus-visible:outline-2 focus-visible:outline-teal-500 print:h-auto"
+                        className="relative block h-8 w-full lg:h-7 overflow-hidden whitespace-nowrap hover:bg-teal-100/60 focus-visible:outline-2 focus-visible:outline-teal-500 print:h-auto"
                       >
                         {label}
                       </button>
@@ -106,7 +106,7 @@ export default function SheetPreview({ settings: s, year, month, onPick }: Props
               })}
             </tr>
             {slots.map((name, si) => (
-              <tr key={si} className={`h-7 print:h-(--h) ${h.slot < 15 ? 'print:text-[8pt]' : ''}`} style={rowH(h.slot)}>
+              <tr key={si} className={`h-7 lg:h-6 print:h-(--h) ${h.slot < 15 ? 'print:text-[8pt]' : ''}`} style={rowH(h.slot)}>
                 <td className={cell}>{name}</td>
                 {week.map((iso, i) => {
                   const t = iso ? dayType(iso, s) : 'open'

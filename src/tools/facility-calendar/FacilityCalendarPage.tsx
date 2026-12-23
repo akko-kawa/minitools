@@ -28,7 +28,7 @@ import {
   defaultSettings,
   holidayRuleActive,
   monthsOf,
-  paint,
+  toggleDay,
   periodLabel,
   titleOf,
   type DayType,
@@ -58,6 +58,24 @@ function Panel({ title, children }: { title: string; children: ReactNode }) {
       <h2 className="text-sm font-bold text-slate-700">{title}</h2>
       {children}
     </section>
+  )
+}
+
+/** 開け閉めできる設定。閉じていても今の設定がわかるように value を出す */
+function Fold({ title, value, children }: { title: string; value: string; children: ReactNode }) {
+  return (
+    <details name="facility-calendar-options" className="group border-t border-slate-200 first:border-t-0">
+      <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-2 hover:bg-slate-50 [&::-webkit-details-marker]:hidden">
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm font-bold text-slate-700">{title}</span>
+          <span className="block truncate text-xs text-slate-500">{value}</span>
+        </span>
+        <span aria-hidden="true" className="text-xs text-slate-400 transition-transform group-open:rotate-180">
+          ▼
+        </span>
+      </summary>
+      <div className="space-y-4 px-4 pb-4 pt-1">{children}</div>
+    </details>
   )
 }
 
@@ -113,44 +131,41 @@ function Swatches({
   )
 }
 
-/** 1つの曜日の定休設定（毎週／第1〜第5） */
-function WeekdayRow({ w, rule, onChange }: { w: number; rule: WeeklyRule; onChange: (r: WeeklyRule) => void }) {
+/** 選んだ曜日の詳細（毎週／第1〜第5と、休みの種類） */
+function WeekdayDetail({ w, rule, names, onChange }: { w: number; rule: WeeklyRule; names: Record<RestType, string>; onChange: (r: WeeklyRule) => void }) {
   const every = rule.weeks.length === ALL_WEEKS.length
-  const toggle = (n: number) =>
-    onChange({
-      ...rule,
-      // 「毎週」の状態で第nを押したら、その週だけの指定に切り替える
-      weeks: every ? [n] : ALL_WEEKS.filter((k) => (k === n ? !rule.weeks.includes(k) : rule.weeks.includes(k))),
-    })
+  const toggle = (n: number) => {
+    // 「毎週」の状態で第nを押したら、その週だけの指定に切り替える
+    const weeks = every ? [n] : ALL_WEEKS.filter((k) => (k === n ? !rule.weeks.includes(k) : rule.weeks.includes(k)))
+    if (weeks.length) onChange({ ...rule, weeks })
+  }
   const btn = (active: boolean) =>
-    `h-11 rounded-md border text-xs font-medium ${active ? 'border-teal-600 bg-teal-600 text-white' : 'border-slate-200 bg-white text-slate-600 hover:border-teal-400'}`
+    `h-11 rounded-md border text-sm ${active ? 'border-teal-600 bg-teal-50 font-bold text-teal-800' : 'border-slate-200 bg-white text-slate-600 hover:border-teal-400'}`
   return (
-    <div role="group" aria-label={`${WEEKDAYS_JA[w]}曜日の定休`} className="space-y-1">
-      <div className="grid grid-cols-[1.5rem_3rem_repeat(5,1fr)] items-center gap-1">
-        <span className={`text-center text-sm font-bold ${w === 0 ? 'text-rose-600' : w === 6 ? 'text-sky-700' : 'text-slate-600'}`}>
-          {WEEKDAYS_JA[w]}
-        </span>
-        <button type="button" aria-pressed={every} onClick={() => onChange({ ...rule, weeks: every ? [] : [...ALL_WEEKS] })} className={btn(every)}>
-          毎週
-        </button>
-        {ALL_WEEKS.map((n) => (
-          <button key={n} type="button" aria-pressed={!every && rule.weeks.includes(n)} aria-label={`第${n}`} onClick={() => toggle(n)} className={btn(!every && rule.weeks.includes(n))}>
-            第{n}
-          </button>
-        ))}
-      </div>
-      {rule.weeks.length > 0 && (
-        <label className="flex items-center gap-2 pl-7 text-xs text-slate-500">
-          休みの種類
+    <div role="group" aria-label={`${WEEKDAYS_JA[w]}曜日の定休`} className="rounded-lg bg-slate-50 p-2">
+      <div className="mb-1 flex items-center justify-between gap-2 text-sm">
+        <b className="text-slate-700">{WEEKDAYS_JA[w]}曜日</b>
+        <label className="flex items-center gap-1 text-xs text-slate-500">
+          表示
           <select value={rule.type} onChange={(e) => onChange({ ...rule, type: e.target.value as RestType })} className="h-9 rounded-md border border-slate-200 bg-white px-2 text-sm text-slate-700">
             {REST_TYPES.map((t) => (
               <option key={t} value={t}>
-                {KIND[t]}
+                {names[t]}
               </option>
             ))}
           </select>
         </label>
-      )}
+      </div>
+      <div className="grid grid-cols-[3.5rem_repeat(5,1fr)] gap-1">
+        <button type="button" aria-pressed={every} onClick={() => onChange({ ...rule, weeks: [...ALL_WEEKS] })} className={btn(every)}>
+          毎週
+        </button>
+        {ALL_WEEKS.map((n) => (
+          <button key={n} type="button" aria-pressed={!every && rule.weeks.includes(n)} onClick={() => toggle(n)} className={btn(!every && rule.weeks.includes(n))}>
+            第{n}
+          </button>
+        ))}
+      </div>
     </div>
   )
 }
@@ -174,7 +189,8 @@ export default function FacilityCalendarPage() {
     return saved ? parseSettings(new URLSearchParams(saved)) : defaultSettings()
   })
   const [view, setView] = useState(0)
-  const [brush, setBrush] = useState<DayType>('closed')
+  const [brush, setBrush] = useState<RestType>('closed')
+  const [styleTab, setStyleTab] = useState<RestType>('closed')
   const [toast, setToast] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -228,10 +244,9 @@ export default function FacilityCalendarPage() {
     setToast((await copyText(url)) ? '設定URLをコピーしました' : 'コピーできませんでした')
   }
 
-  const brushes: { type: DayType; label: string; bg: string; color: string }[] = [
-    ...REST_TYPES.map((t) => ({ type: t as DayType, label: s.styles[t].text.trim() || KIND[t], bg: s.styles[t].bg, color: s.styles[t].color })),
-    { type: 'open', label: '開館', bg: '#FFFFFF', color: '#1E293B' },
-  ]
+  /** 休みの種類の呼び名（表に出る文字。空欄なら種類名） */
+  const names = Object.fromEntries(REST_TYPES.map((t) => [t, s.styles[t].text.trim() || KIND[t]])) as Record<RestType, string>
+  const setWeekly = (w: number, r: WeeklyRule) => patch({ weekly: s.weekly.map((v, i) => (i === w ? r : v)) })
 
   return (
     <div className="space-y-6 print:space-y-0">
@@ -246,31 +261,29 @@ export default function FacilityCalendarPage() {
         </p>
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-[340px_1fr] print:hidden">
+      <div className="grid items-start gap-6 lg:grid-cols-[340px_1fr] print:hidden">
         <div className="min-w-0 space-y-4">
-          <Panel title="1. 期間と見出し">
-            <p className="-mb-2 text-sm font-medium text-slate-600">開始年月</p>
-            <div className="grid grid-cols-2 gap-2">
-              <Field label="年">
-                <select value={s.year} onChange={(e) => patch({ year: Number(e.target.value) })} className={`${input} px-1`}>
+          <Panel title="1. 期間と名前">
+            <div>
+              <span className="mb-1 block text-sm font-medium text-slate-600">いつから</span>
+              <div className="grid grid-cols-2 gap-2">
+                <select aria-label="開始の年" value={s.year} onChange={(e) => patch({ year: Number(e.target.value) })} className={`${input} px-1`}>
                   {(YEARS.includes(s.year) ? YEARS : [s.year, ...YEARS]).map((y) => (
                     <option key={y} value={y}>
                       {y}年
                     </option>
                   ))}
                 </select>
-              </Field>
-              <Field label="月">
-                <select value={s.month} onChange={(e) => patch({ month: Number(e.target.value) })} className={`${input} px-1`}>
+                <select aria-label="開始の月" value={s.month} onChange={(e) => patch({ month: Number(e.target.value) })} className={`${input} px-1`}>
                   {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
                     <option key={m} value={m}>
                       {m}月
                     </option>
                   ))}
                 </select>
-              </Field>
+              </div>
             </div>
-            <Field label={`終了年月（最大${MAX_MONTHS}か月）`}>
+            <Field label="いつまで">
               <select value={s.count} onChange={(e) => patch({ count: Number(e.target.value) })} className={input}>
                 {Array.from({ length: MAX_MONTHS }, (_, i) => {
                   const n = s.year * 12 + s.month - 1 + i
@@ -295,106 +308,83 @@ export default function FacilityCalendarPage() {
                 </button>
               ))}
             </div>
-            <Field label="タイトル">
-              <input type="text" value={s.title} maxLength={40} placeholder={DEFAULT_TITLE} onChange={(e) => patch({ title: e.target.value })} className={input} />
+            <Field label={`${s.facilityLabel.trim() || DEFAULT_FACILITY_LABEL}の名前（任意）`}>
+              <input type="text" value={s.facility} maxLength={40} placeholder="例：〇〇地域交流センター" onChange={(e) => patch({ facility: e.target.value })} className={input} />
             </Field>
-            <div>
-              <span className="mb-1 block text-sm font-medium text-slate-600">見出し（左の言葉も変えられます・名前は任意）</span>
-              <div className="space-y-2">
-                <div className="grid grid-cols-[6rem_minmax(0,1fr)] gap-2">
-                  <input
-                    type="text"
-                    aria-label="1つ目の見出しの言葉"
-                    value={s.facilityLabel}
-                    maxLength={10}
-                    placeholder={DEFAULT_FACILITY_LABEL}
-                    onChange={(e) => patch({ facilityLabel: e.target.value })}
-                    className={`${input}`}
-                  />
-                  <input
-                    type="text"
-                    aria-label={`${s.facilityLabel.trim() || DEFAULT_FACILITY_LABEL}の名前`}
-                    value={s.facility}
-                    maxLength={40}
-                    placeholder="例：〇〇地域交流センター"
-                    onChange={(e) => patch({ facility: e.target.value })}
-                    className={input}
-                  />
-                </div>
-                <div className="grid grid-cols-[6rem_minmax(0,1fr)] gap-2">
-                  <input
-                    type="text"
-                    aria-label="2つ目の見出しの言葉"
-                    value={s.roomLabel}
-                    maxLength={10}
-                    placeholder={DEFAULT_ROOM_LABEL}
-                    onChange={(e) => patch({ roomLabel: e.target.value })}
-                    className={`${input}`}
-                  />
-                  <input
-                    type="text"
-                    aria-label={`${s.roomLabel.trim() || DEFAULT_ROOM_LABEL}の名前`}
-                    value={s.room}
-                    maxLength={40}
-                    placeholder="例：ホール"
-                    onChange={(e) => patch({ room: e.target.value })}
-                    className={input}
-                  />
-                </div>
-              </div>
-              <p className="mt-1 text-xs text-slate-500">例：「館」→「会場」、「施設」→「部屋」。名前が空欄の行は出力しません。</p>
-            </div>
-            <div>
-              <span className="mb-1 block text-sm font-medium text-slate-600">右上の担当者欄（任意・名前は保存されません）</span>
-              <div className="grid grid-cols-[7rem_minmax(0,1fr)] gap-2">
-                <select
-                  aria-label="担当者欄の見出し"
-                  value={s.authorLabel}
-                  onChange={(e) => patch({ authorLabel: e.target.value })}
-                  className={`${input} px-1`}
-                >
-                  {AUTHOR_LABELS.map((l) => (
-                    <option key={l} value={l}>
-                      {l}
-                    </option>
-                  ))}
-                </select>
-                <input
-                  type="text"
-                  aria-label="担当者の名前"
-                  value={s.author}
-                  maxLength={30}
-                  autoComplete="off"
-                  placeholder="空欄なら出しません"
-                  onChange={(e) => patch({ author: e.target.value })}
-                  className={input}
-                />
-              </div>
-            </div>
-            <Segmented
-              label="年の表し方"
-              value={s.wareki ? 1 : 0}
-              options={[
-                { value: 1, label: '和暦（令和）' },
-                { value: 0, label: '西暦' },
-              ]}
-              onChange={(v) => patch({ wareki: v === 1 })}
-            />
-            <Segmented
-              label="週の始まり"
-              value={s.weekStart}
-              options={[
-                { value: 0, label: '日曜' },
-                { value: 1, label: '月曜' },
-              ]}
-              onChange={(v) => patch({ weekStart: v as 0 | 1 })}
-            />
-            <Check checked={s.showDate} onChange={(v) => patch({ showDate: v })}>
-              右上に出力日を入れる
-            </Check>
+            <Field label={`${s.roomLabel.trim() || DEFAULT_ROOM_LABEL}の名前（任意）`}>
+              <input type="text" value={s.room} maxLength={40} placeholder="例：ホール" onChange={(e) => patch({ room: e.target.value })} className={input} />
+            </Field>
           </Panel>
 
-          <Panel title="2. 時間帯の枠（午前・午後・夜間など）">
+          <Panel title="2. 休館日">
+            <div className="space-y-2">
+              <p className="text-sm font-medium text-slate-600">定休日の曜日</p>
+              <div className="grid grid-cols-7 gap-1">
+                {s.weekly.map((r, w) => {
+                  const on = r.weeks.length > 0
+                  return (
+                    <button
+                      key={w}
+                      type="button"
+                      aria-pressed={on}
+                      aria-label={`${WEEKDAYS_JA[w]}曜日`}
+                      onClick={() => setWeekly(w, { ...r, weeks: on ? [] : [...ALL_WEEKS] })}
+                      className={`h-11 rounded-lg border text-sm font-bold ${on ? 'border-teal-600 bg-teal-600 text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-teal-400'}`}
+                    >
+                      {WEEKDAYS_JA[w]}
+                    </button>
+                  )
+                })}
+              </div>
+              {s.weekly.map((r, w) => r.weeks.length > 0 && <WeekdayDetail key={w} w={w} rule={r} names={names} onChange={(x) => setWeekly(w, x)} />)}
+            </div>
+            <Field label="祝日">
+              <select value={s.holiday} onChange={(e) => patch({ holiday: e.target.value as DayType })} className={input}>
+                <option value="open">開館する</option>
+                {REST_TYPES.map((t) => (
+                  <option key={t} value={t}>
+                    休みにする（「{names[t]}」と表示）
+                  </option>
+                ))}
+              </select>
+            </Field>
+            {holidayRuleActive(s) && s.weekly.some((r) => r.weeks.length > 0) && (
+              <Field label="定休日が祝日と重なったら">
+                <select value={s.onHoliday} onChange={(e) => patch({ onHoliday: e.target.value as OnHoliday })} className={input}>
+                  <option value="shift">開館して、次の平日を休む</option>
+                  <option value="close">そのまま休む</option>
+                  <option value="open">開館する（振替なし）</option>
+                </select>
+              </Field>
+            )}
+            <div>
+              <Check checked={s.newYear} onChange={(v) => patch({ newYear: v })}>
+                年末年始を休館日にする
+              </Check>
+              {s.newYear && (
+                <div className="flex items-center gap-1 text-sm text-slate-600">
+                  <select aria-label="年末年始の開始日" value={s.nyFrom} onChange={(e) => patch({ nyFrom: Number(e.target.value) })} className={`${input} px-1`}>
+                    {[25, 26, 27, 28, 29, 30, 31].map((d) => (
+                      <option key={d} value={d}>
+                        12月{d}日
+                      </option>
+                    ))}
+                  </select>
+                  <span className="shrink-0">から</span>
+                  <select aria-label="年末年始の終了日" value={s.nyTo} onChange={(e) => patch({ nyTo: Number(e.target.value) })} className={`${input} px-1`}>
+                    {[1, 2, 3, 4, 5, 6, 7].map((d) => (
+                      <option key={d} value={d}>
+                        1月{d}日
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+            </div>
+          </Panel>
+
+          <section aria-label="こまかい設定" className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <Fold title="時間帯の枠" value={s.slots.filter((x) => x.trim()).join('・') || '枠の名前なし'}>
             <div className="space-y-2">
               {s.slots.map((x, i) => (
                 <div key={i} className="flex gap-1.5">
@@ -430,106 +420,55 @@ export default function FacilityCalendarPage() {
                 ＋ 区分を追加（{MAX_SLOTS}つまで）
               </button>
             </div>
-          </Panel>
-
-          <Panel title="3. 休館日・休日のルール">
-            <div className="space-y-1.5">
-              <p className="text-sm font-medium text-slate-600">定休日（曜日ごと）</p>
-              {[0, 1, 2, 3, 4, 5, 6].map((w) => (
-                <WeekdayRow key={w} w={w} rule={s.weekly[w]} onChange={(r) => patch({ weekly: s.weekly.map((v, i) => (i === w ? r : v)) })} />
-              ))}
-            </div>
-            <Segmented<DayType>
-              label="祝日の扱い（振替休日を含む）"
-              value={s.holiday}
-              options={[
-                { value: 'open', label: '開館' },
-                { value: 'closed', label: KIND.closed },
-                { value: 'off', label: KIND.off },
-                { value: 'other', label: KIND.other },
-              ]}
-              onChange={(v) => patch({ holiday: v })}
-            />
-            {holidayRuleActive(s) && (
-              <Segmented<OnHoliday>
-                label="定休日が祝日と重なったとき"
-                cols={1}
-                value={s.onHoliday}
-                options={[
-                  { value: 'shift', label: '開館して、次の平日を休みにする' },
-                  { value: 'close', label: 'そのまま休みにする' },
-                  { value: 'open', label: '開館する（振替なし）' },
-                ]}
-                onChange={(v) => patch({ onHoliday: v })}
-              />
-            )}
-            <div>
-              <Check checked={s.newYear} onChange={(v) => patch({ newYear: v })}>
-                年末年始を休館日にする
-              </Check>
-              {s.newYear && (
-                <div className="flex items-center gap-1 text-sm text-slate-600">
-                  <select aria-label="年末年始の開始日" value={s.nyFrom} onChange={(e) => patch({ nyFrom: Number(e.target.value) })} className={`${input} px-1`}>
-                    {[25, 26, 27, 28, 29, 30, 31].map((d) => (
-                      <option key={d} value={d}>
-                        12月{d}日
-                      </option>
-                    ))}
-                  </select>
-                  <span className="shrink-0">から</span>
-                  <select aria-label="年末年始の終了日" value={s.nyTo} onChange={(e) => patch({ nyTo: Number(e.target.value) })} className={`${input} px-1`}>
-                    {[1, 2, 3, 4, 5, 6, 7].map((d) => (
-                      <option key={d} value={d}>
-                        1月{d}日
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              )}
-            </div>
-          </Panel>
-
-          <Panel title="4. 休みの日の表示と印刷">
-            {REST_TYPES.map((t) => (
-              <div key={t} className="space-y-2 border-b border-slate-100 pb-4">
-                <div className="flex items-end gap-2">
-                  <div className="min-w-0 flex-1">
-                    <Field label={`${KIND[t]}の文字`}>
-                      <input
-                        type="text"
-                        value={s.styles[t].text}
-                        maxLength={10}
-                        placeholder="空欄なら色だけ"
-                        onChange={(e) => patchStyle(t, { text: e.target.value })}
-                        className={input}
-                      />
-                    </Field>
-                  </div>
-                  <span
-                    aria-hidden="true"
-                    className="flex h-11 w-20 shrink-0 items-center justify-center overflow-hidden border border-slate-500 text-sm"
+            </Fold>
+            <Fold title="休みの文字と色" value={REST_TYPES.map((t) => names[t]).join('・')}>
+              <div role="radiogroup" aria-label="変更する休みの種類" className="grid grid-cols-3 gap-1.5">
+                {REST_TYPES.map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    role="radio"
+                    aria-checked={styleTab === t}
+                    aria-label={KIND[t]}
+                    onClick={() => setStyleTab(t)}
+                    className={`h-11 truncate rounded-lg border px-1 text-sm font-bold ${styleTab === t ? 'border-teal-600 ring-2 ring-teal-500' : 'border-slate-300'}`}
                     style={{ background: s.styles[t].bg, color: s.styles[t].color }}
                   >
-                    {s.styles[t].text}
-                  </span>
-                </div>
-                <div className="flex flex-wrap gap-1.5" role="group" aria-label={`${KIND[t]}の文字の候補`}>
-                  {REST_TEXTS.map((x) => (
-                    <button
-                      key={x}
-                      type="button"
-                      aria-pressed={s.styles[t].text === x}
-                      onClick={() => patchStyle(t, { text: x })}
-                      className={`min-h-9 rounded-full border px-3 text-xs ${s.styles[t].text === x ? 'border-teal-600 bg-teal-50 font-bold text-teal-800' : 'border-slate-200 bg-white text-slate-600 hover:border-teal-400'}`}
-                    >
-                      {x}
-                    </button>
-                  ))}
-                </div>
-                <Swatches label={`${KIND[t]}の背景色`} colors={BG_COLORS} value={s.styles[t].bg} onChange={(v) => patchStyle(t, { bg: v })} />
-                <Swatches label={`${KIND[t]}の文字色`} colors={TEXT_COLORS} value={s.styles[t].color} onChange={(v) => patchStyle(t, { color: v })} letter />
+                    {names[t]}
+                  </button>
+                ))}
               </div>
-            ))}
+              <Field label={`${KIND[styleTab]}の文字`}>
+                <input
+                  type="text"
+                  value={s.styles[styleTab].text}
+                  maxLength={10}
+                  placeholder="空欄なら色だけ"
+                  onChange={(e) => patchStyle(styleTab, { text: e.target.value })}
+                  className={input}
+                />
+              </Field>
+              <div className="grid grid-cols-3 gap-1.5" role="group" aria-label="文字の候補">
+                {REST_TEXTS.map((x) => (
+                  <button
+                    key={x}
+                    type="button"
+                    aria-pressed={s.styles[styleTab].text === x}
+                    onClick={() => patchStyle(styleTab, { text: x })}
+                    className={`min-h-11 rounded-lg border px-2 text-sm ${s.styles[styleTab].text === x ? 'border-teal-600 bg-teal-50 font-bold text-teal-800' : 'border-slate-200 bg-white text-slate-600 hover:border-teal-400'}`}
+                  >
+                    {x}
+                  </button>
+                ))}
+              </div>
+              <div>
+                <p className="mb-1 text-sm font-medium text-slate-600">背景の色</p>
+                <Swatches label={`${KIND[styleTab]}の背景色`} colors={BG_COLORS} value={s.styles[styleTab].bg} onChange={(v) => patchStyle(styleTab, { bg: v })} />
+              </div>
+              <div>
+                <p className="mb-1 text-sm font-medium text-slate-600">文字の色</p>
+                <Swatches label={`${KIND[styleTab]}の文字色`} colors={TEXT_COLORS} value={s.styles[styleTab].color} onChange={(v) => patchStyle(styleTab, { color: v })} letter />
+              </div>
             <Segmented
               label="文字の入れ方"
               value={s.textMode}
@@ -539,11 +478,54 @@ export default function FacilityCalendarPage() {
               ]}
               onChange={(v) => patch({ textMode: v })}
             />
+            </Fold>
+            <Fold title="タイトルと見出し" value={[titleOf(s), s.author.trim() && `${s.authorLabel}あり`, s.showDate && '出力日あり'].filter(Boolean).join('・')}>
+            <Field label="タイトル">
+              <input type="text" value={s.title} maxLength={40} placeholder={DEFAULT_TITLE} onChange={(e) => patch({ title: e.target.value })} className={input} />
+            </Field>
             <div>
-              <Check checked={s.showHolidayName} onChange={(v) => patch({ showHolidayName: v })}>
-                日付の横に祝日名を入れる
-              </Check>
+              <span className="mb-1 block text-sm font-medium text-slate-600">見出しの言葉</span>
+              <div className="grid grid-cols-2 gap-2">
+                <input type="text" aria-label="1つ目の見出しの言葉" value={s.facilityLabel} maxLength={10} placeholder={DEFAULT_FACILITY_LABEL} onChange={(e) => patch({ facilityLabel: e.target.value })} className={input} />
+                <input type="text" aria-label="2つ目の見出しの言葉" value={s.roomLabel} maxLength={10} placeholder={DEFAULT_ROOM_LABEL} onChange={(e) => patch({ roomLabel: e.target.value })} className={input} />
+              </div>
+              <p className="mt-1 text-xs text-slate-500">例：「館」を「会場」、「施設」を「部屋」に。</p>
             </div>
+            <div>
+              <span className="mb-1 block text-sm font-medium text-slate-600">右上の担当者欄（任意・名前は保存されません）</span>
+              <div className="grid grid-cols-[7rem_minmax(0,1fr)] gap-2">
+                <select
+                  aria-label="担当者欄の見出し"
+                  value={s.authorLabel}
+                  onChange={(e) => patch({ authorLabel: e.target.value })}
+                  className={`${input} px-1`}
+                >
+                  {AUTHOR_LABELS.map((l) => (
+                    <option key={l} value={l}>
+                      {l}
+                    </option>
+                  ))}
+                </select>
+                <input
+                  type="text"
+                  aria-label="担当者の名前"
+                  value={s.author}
+                  maxLength={30}
+                  autoComplete="off"
+                  placeholder="空欄なら出しません"
+                  onChange={(e) => patch({ author: e.target.value })}
+                  className={input}
+                />
+              </div>
+            </div>
+            <Check checked={s.showDate} onChange={(v) => patch({ showDate: v })}>
+              右上に出力日を入れる
+            </Check>
+            </Fold>
+            <Fold
+              title="用紙とカレンダーの形"
+              value={[`A4${s.orientation === 'portrait' ? '縦' : '横'}`, s.weekendColor ? 'カラー' : 'モノクロ', s.wareki ? '和暦' : '西暦', `${WEEKDAYS_JA[s.weekStart]}曜始まり`].join('・')}
+            >
             <Segmented
               label="カラーモード"
               value={s.weekendColor ? 1 : 0}
@@ -562,35 +544,56 @@ export default function FacilityCalendarPage() {
               ]}
               onChange={(v) => patch({ orientation: v })}
             />
-          </Panel>
+            <Segmented
+              label="年の表し方"
+              value={s.wareki ? 1 : 0}
+              options={[
+                { value: 1, label: '和暦（令和）' },
+                { value: 0, label: '西暦' },
+              ]}
+              onChange={(v) => patch({ wareki: v === 1 })}
+            />
+            <Segmented
+              label="週の始まり"
+              value={s.weekStart}
+              options={[
+                { value: 0, label: '日曜' },
+                { value: 1, label: '月曜' },
+              ]}
+              onChange={(v) => patch({ weekStart: v as 0 | 1 })}
+            />
+            <Check checked={s.showHolidayName} onChange={(v) => patch({ showHolidayName: v })}>
+              日付の横に祝日名を入れる
+            </Check>
+            </Fold>
+          </section>
+
+          <button
+            type="button"
+            onClick={() => {
+              if (window.confirm('すべての設定を最初の状態に戻しますか？')) setS(defaultSettings())
+            }}
+            className="min-h-11 text-sm text-slate-500 underline"
+          >
+            最初の状態に戻す
+          </button>
         </div>
 
-        <div className="min-w-0 space-y-4">
-          <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-            <h2 className="text-sm font-bold text-slate-700">5. 日ごとの変更（臨時休館・臨時開館）</h2>
-            <p className="text-xs leading-relaxed text-slate-500">
-              種類を選んでから、下のカレンダーの日付を押してください。同じ種類でもう一度押すと元に戻ります。変更した日には{' '}
-              <span className="inline-block h-2 w-2 rounded-full bg-amber-500 align-middle" /> が付きます。
-            </p>
-            <div role="radiogroup" aria-label="日付を押したときに設定する種類" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {brushes.map((b) => (
-                <button
-                  key={b.type}
-                  type="button"
-                  role="radio"
-                  aria-checked={brush === b.type}
-                  onClick={() => setBrush(b.type)}
-                  className={`min-h-11 rounded-lg border px-2 text-sm font-bold ${brush === b.type ? 'border-teal-600 ring-2 ring-teal-500' : 'border-slate-300'}`}
-                  style={{ background: b.bg, color: b.color }}
-                >
-                  {b.label}
-                </button>
-              ))}
-            </div>
-            <button type="button" disabled={!overrideCount} onClick={() => patch({ overrides: {} })} className={subBtn}>
-              日ごとの変更をすべて戻す{overrideCount ? `（${overrideCount}日）` : ''}
+        {/* PCでは、設定を下まで動かしてもカレンダーが見えたままになる */}
+        <div className="min-w-0 space-y-3 lg:sticky lg:top-16 lg:max-h-[calc(100vh-4.5rem)] lg:overflow-y-auto lg:pb-2">
+          <div className="grid gap-2 sm:grid-cols-[1fr_auto]">
+            <button
+              type="button"
+              onClick={handleExcel}
+              disabled={busy}
+              className="min-h-12 rounded-xl bg-teal-600 px-5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-60"
+            >
+              {busy ? '作成中…' : `Excelをダウンロード（${months.length}か月分）`}
             </button>
-          </section>
+            <button type="button" onClick={() => window.print()} className="min-h-12 rounded-xl border border-teal-600 bg-white px-5 text-sm font-bold text-teal-700 hover:bg-teal-50">
+              印刷する
+            </button>
+          </div>
 
           {outOfRange && (
             <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
@@ -616,46 +619,51 @@ export default function FacilityCalendarPage() {
             </div>
           )}
 
-          <p className="text-sm text-slate-600">
-            {vm}月は 開館 <b className="tabular-nums">{counts.open}日</b>
-            {REST_TYPES.filter((t) => counts[t] > 0).map((t) => (
-              <span key={t}>
-                ・{s.styles[t].text.trim() || KIND[t]} <b className="tabular-nums">{counts[t]}日</b>
-              </span>
-            ))}
-          </p>
-
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <div className="min-w-[600px]">
-              <SheetPreview settings={s} year={vy} month={vm} onPick={(iso) => setS((prev) => ({ ...prev, overrides: paint(iso, brush, prev) }))} />
+          <div className="space-y-2">
+            <p className="text-sm text-slate-600">
+              日付を押すと、その日だけ<b>休み ⇔ 開館</b>を切り替えられます。
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs text-slate-500">休みの種類</span>
+              <div role="radiogroup" aria-label="日付を押したときの休みの種類" className="flex flex-wrap gap-1.5">
+                {REST_TYPES.map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    role="radio"
+                    aria-checked={brush === t}
+                    onClick={() => setBrush(t)}
+                    className={`min-h-11 rounded-lg border px-3 text-sm font-bold ${brush === t ? 'border-teal-600 ring-2 ring-inset ring-teal-500' : 'border-slate-300'}`}
+                    style={{ background: s.styles[t].bg, color: s.styles[t].color }}
+                  >
+                    {names[t]}
+                  </button>
+                ))}
+              </div>
+              {overrideCount > 0 && (
+                <button type="button" onClick={() => patch({ overrides: {} })} className="min-h-11 text-sm text-teal-700 underline">
+                  押して変えた{overrideCount}日を元に戻す
+                </button>
+              )}
             </div>
           </div>
 
-          <div className="grid gap-2 sm:grid-cols-2">
-            <button
-              type="button"
-              onClick={handleExcel}
-              disabled={busy}
-              className="min-h-12 rounded-xl bg-teal-600 px-5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-60"
-            >
-              {busy ? '作成中…' : 'Excel (.xlsx) をダウンロード'}
-            </button>
-            <button type="button" onClick={() => window.print()} className="min-h-12 rounded-xl border border-teal-600 bg-white px-4 text-sm font-bold text-teal-700 hover:bg-teal-50">
-              このまま印刷する（PDF保存）
-            </button>
+          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div className="min-w-[600px]">
+              <SheetPreview settings={s} year={vy} month={vm} onPick={(iso) => setS((prev) => ({ ...prev, overrides: toggleDay(iso, brush, prev) }))} />
+            </div>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 text-sm text-slate-600">
+            <p>
+              {vm}月は 開館 <b className="tabular-nums">{counts.open}日</b>
+              {REST_TYPES.filter((t) => counts[t] > 0).map((t) => (
+                <span key={t}>
+                  ・{names[t]} <b className="tabular-nums">{counts[t]}日</b>
+                </span>
+              ))}
+            </p>
             <button type="button" onClick={handleShare} className="min-h-11 text-teal-700 underline">
               設定URLをコピー
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                if (window.confirm('すべての設定を最初の状態に戻しますか？')) setS(defaultSettings())
-              }}
-              className="min-h-11 text-slate-500 underline"
-            >
-              最初の状態に戻す
             </button>
           </div>
           <p className="text-xs leading-relaxed text-slate-500">
