@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import { WEEKDAYS_JA, formatJa, ymd } from '../../lib/isoDate'
 import { holidayName } from '../../lib/jpHolidays'
 import {
+  dateBg,
   dateColor,
   dayType,
   infoLines,
@@ -10,6 +11,7 @@ import {
   rowHeights,
   slotsOf,
   titleOf,
+  weekdayBg,
   weekdayColor,
   weekdayOrder,
   type Settings,
@@ -29,32 +31,31 @@ export default function SheetPreview({ settings: s, year, month, onPick }: Props
   const slots = slotsOf(s)
   const info = infoLines(s, year, month)
   const meta = metaLines(s)
-  const infoRows = Math.max(info.length, meta.length)
-  const h = rowHeights(infoRows, weeks.length, slots.length)
+  const h = rowHeights(meta.length, info.length, weeks.length, slots.length, s.orientation)
   const cell = 'border border-slate-500 p-0 text-center align-middle'
   // 画面では高さを詰め、印刷ではA4横いっぱいに広げる（--h は印刷時だけ使う）
   const rowH = (pt: number) => ({ '--h': `${pt * 0.96}pt` }) as CSSProperties
 
   return (
     <div className="print-exact p-3 text-slate-800 print:p-0 print:[zoom:var(--z)]" style={{ '--z': h.scale } as CSSProperties}>
-      <div className="text-center text-lg font-bold">{titleOf(s)}</div>
-      <div className="mb-1 flex items-start justify-between gap-4 text-sm">
-        <table>
-          <tbody>
-            {info.map(([k, v]) => (
-              <tr key={k}>
-                <th className="pr-2 text-left font-normal">{k}：</th>
-                <td>{v}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      {meta.length > 0 && (
         <div className="text-right text-xs leading-5">
           {meta.map((x) => (
             <div key={x}>{x}</div>
           ))}
         </div>
-      </div>
+      )}
+      <div className="text-center text-lg font-bold">{titleOf(s)}</div>
+      <table className="mb-1 text-sm">
+        <tbody>
+          {info.map(([k, v], i) => (
+            <tr key={i}>
+              <th className="pr-2 text-left font-normal">{k}：</th>
+              <td>{v}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
       <table className="w-full table-fixed border-collapse text-sm print:leading-none">
         <colgroup>
           <col style={{ width: '8%' }} />
@@ -63,7 +64,7 @@ export default function SheetPreview({ settings: s, year, month, onPick }: Props
           <tr className="h-7 bg-slate-100">
             <th className={cell}>曜日</th>
             {weekdayOrder(s).map((w) => (
-              <th key={w} className={cell} style={{ color: weekdayColor(w, s) }}>
+              <th key={w} className={cell} style={{ color: weekdayColor(w, s), background: weekdayBg(w, s) }}>
                 {WEEKDAYS_JA[w]}
               </th>
             ))}
@@ -87,7 +88,7 @@ export default function SheetPreview({ settings: s, year, month, onPick }: Props
                   </>
                 )
                 return (
-                  <td key={i} className={cell} style={{ background: t === 'open' ? undefined : s.styles[t].bg, color: dateColor(iso, s) }}>
+                  <td key={i} className={cell} style={{ background: t === 'open' ? dateBg(iso, s) : s.styles[t].bg, color: dateColor(iso, s) }}>
                     {onPick ? (
                       <button
                         type="button"
@@ -105,7 +106,7 @@ export default function SheetPreview({ settings: s, year, month, onPick }: Props
               })}
             </tr>
             {slots.map((name, si) => (
-              <tr key={si} className="h-7 print:h-(--h)" style={rowH(h.slot)}>
+              <tr key={si} className={`h-7 print:h-(--h) ${h.slot < 15 ? 'print:text-[8pt]' : ''}`} style={rowH(h.slot)}>
                 <td className={cell}>{name}</td>
                 {week.map((iso, i) => {
                   const t = iso ? dayType(iso, s) : 'open'

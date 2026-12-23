@@ -36,8 +36,15 @@ export interface Settings {
   title: string
   facility: string
   room: string
+  /** 見出しの言葉（初期値「館」「施設」） */
+  facilityLabel: string
+  roomLabel: string
   author: string
+  /** 担当者欄の見出し（担当者名・職員名など） */
+  authorLabel: string
   showDate: boolean
+  /** 印刷の向き（A4） */
+  orientation: 'landscape' | 'portrait'
   /** 1日の区分（午前・午後・夜間など） */
   slots: string[]
   /** 0=日 … 6=土 */
@@ -52,7 +59,7 @@ export interface Settings {
   styles: Record<RestType, RestStyle>
   /** each=区分ごとに文字を入れる / merge=縦に結合して1つ */
   textMode: 'each' | 'merge'
-  /** 土日・祝日の日付を色分けする */
+  /** カラー：土日・祝日の日付を色分けする（false=モノクロ） */
   weekendColor: boolean
   /** 祝日名を日付の横に入れる */
   showHolidayName: boolean
@@ -61,8 +68,15 @@ export interface Settings {
 
 export const ALL_WEEKS = [1, 2, 3, 4, 5]
 export const MAX_SLOTS = 6
-export const DEFAULT_TITLE = '施設利用予定表'
-export const COUNTS = [1, 2, 3, 6, 12] as const
+export const DEFAULT_TITLE = '施設利用状況表'
+export const DEFAULT_FACILITY_LABEL = '館'
+export const DEFAULT_ROOM_LABEL = '施設'
+/** 1回で作れる最大の月数 */
+export const MAX_MONTHS = 24
+export const COUNT_PRESETS = [1, 3, 12] as const
+export const AUTHOR_LABELS = ['担当者名', '職員名', '作成者'] as const
+/** 休みの文字の候補 */
+export const REST_TEXTS = ['休館', '休館日', '休日', 'お休み', '定休日', '休業'] as const
 
 export const BG_COLORS = [
   { value: '#FFFFFF', name: '白（色なし）' },
@@ -83,6 +97,9 @@ export const TEXT_COLORS = [
 
 export const SUN_COLOR = '#C00000'
 export const SAT_COLOR = '#1F5FBF'
+/** カラー時の土日・祝日の淡い背景 */
+export const SUN_BG = '#FDECEC'
+export const SAT_BG = '#EAF1FB'
 
 export function defaultSettings(): Settings {
   // 来月分を作ることが多いので、初期値は翌月
@@ -96,8 +113,12 @@ export function defaultSettings(): Settings {
     title: '',
     facility: '',
     room: '',
+    facilityLabel: DEFAULT_FACILITY_LABEL,
+    roomLabel: DEFAULT_ROOM_LABEL,
     author: '',
+    authorLabel: '担当者名',
     showDate: true,
+    orientation: 'landscape',
     slots: ['午前', '午後', '夜間'],
     weekly: [0, 1, 2, 3, 4, 5, 6].map((w) => ({ weeks: w === 1 ? [...ALL_WEEKS] : [], type: 'closed' })),
     onHoliday: 'shift',
@@ -111,7 +132,7 @@ export function defaultSettings(): Settings {
       other: { text: '点検日', bg: '#FFF2CC', color: '#1E293B' },
     },
     textMode: 'each',
-    weekendColor: true,
+    weekendColor: false,
     showHolidayName: true,
     overrides: {},
   }
@@ -136,8 +157,8 @@ export function outputDateLabel(s: Settings, iso = todayISO()): string {
 /** 表の左上に出す行（未入力の項目は出さない） */
 export function infoLines(s: Settings, y: number, m: number): [string, string][] {
   const rows: [string, string][] = []
-  if (s.facility.trim()) rows.push(['館', s.facility.trim()])
-  if (s.room.trim()) rows.push(['施設', s.room.trim()])
+  if (s.facility.trim()) rows.push([s.facilityLabel.trim() || DEFAULT_FACILITY_LABEL, s.facility.trim()])
+  if (s.room.trim()) rows.push([s.roomLabel.trim() || DEFAULT_ROOM_LABEL, s.room.trim()])
   rows.push(['利用月', monthLabel(s, y, m)])
   return rows
 }
@@ -146,7 +167,7 @@ export function infoLines(s: Settings, y: number, m: number): [string, string][]
 export function metaLines(s: Settings): string[] {
   const rows: string[] = []
   if (s.showDate) rows.push(outputDateLabel(s))
-  if (s.author.trim()) rows.push(`作成者：${s.author.trim()}`)
+  if (s.author.trim()) rows.push(`${s.authorLabel}：${s.author.trim()}`)
   return rows
 }
 
@@ -238,18 +259,39 @@ export function dateColor(iso: string, s: Settings): string | undefined {
 export const weekdayColor = (w: number, s: Settings) =>
   !s.weekendColor ? undefined : w === 0 ? SUN_COLOR : w === 6 ? SAT_COLOR : undefined
 
+/** カラー時の日付行・曜日見出しの淡い背景（休みの日は休みの色を優先） */
+export function dateBg(iso: string, s: Settings): string | undefined {
+  if (!s.weekendColor) return undefined
+  if (weekday(iso) === 0 || holidayName(iso)) return SUN_BG
+  return weekday(iso) === 6 ? SAT_BG : undefined
+}
+export const weekdayBg = (w: number, s: Settings) =>
+  !s.weekendColor ? undefined : w === 0 ? SUN_BG : w === 6 ? SAT_BG : undefined
+
+/** 期間の表記（例：2027年1月-2027年12月） */
+export function periodLabel(s: Settings): string {
+  const ms = monthsOf(s)
+  const [ly, lm] = ms[ms.length - 1]
+  return `${s.year}年${s.month}月` + (ms.length > 1 ? `-${ly}年${lm}月` : '')
+}
+
+/** A4 1枚の印刷できる高さ（pt・余白を引いた目安） */
+export const printableHeight = (o: Settings['orientation']) => (o === 'portrait' ? 760 : 520)
+
 /**
- * A4横1枚に収める行の高さ（pt）。Excel と印刷プレビューで共通に使う。
- * 印刷できる高さから見出しなどを引き、残りを週の数で割る。
+ * A4 1枚に収める行の高さ（pt）。Excel と印刷プレビューで共通に使う。
+ * 並び：右上の出力日・担当者（metaCount行）→ タイトル → 館・施設・利用月（infoCount行）→ 曜日 → 週ごとの行
  */
-export function rowHeights(infoCount: number, weeks: number, slots: number) {
+export function rowHeights(metaCount: number, infoCount: number, weeks: number, slots: number, o: Settings['orientation']) {
+  const avail = printableHeight(o)
+  const meta = 15
   const title = 28
   const info = 17
   const head = 20
   const date = 17
-  const rest = 520 - title - info * infoCount - head
+  const rest = avail - meta * metaCount - title - info * infoCount - head
   const slot = Math.min(90, Math.max(12, Math.floor(((rest / weeks - date) / slots) * 10) / 10))
-  // 区分が多いと1枚分の高さ（約520pt）を超えるので、印刷時の縮小率も返す（Excel は「1ページに収める」で縮む）
-  const total = title + info * infoCount + head + weeks * (date + slot * slots)
-  return { title, info, head, date, slot, scale: Math.min(1, 520 / total) }
+  // 区分が多いと1枚分の高さを超えるので、印刷時の縮小率も返す（Excel は「1ページに収める」で縮む）
+  const total = meta * metaCount + title + info * infoCount + head + weeks * (date + slot * slots)
+  return { meta, title, info, head, date, slot, scale: Math.min(1, avail / total) }
 }

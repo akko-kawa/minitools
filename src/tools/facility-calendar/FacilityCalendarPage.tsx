@@ -13,10 +13,15 @@ import { WEEKDAYS_JA, makeISO } from '../../lib/isoDate'
 import { HOLIDAY_DATA_RANGE, isOutOfHolidayRange } from '../../lib/jpHolidays'
 import {
   ALL_WEEKS,
+  AUTHOR_LABELS,
   BG_COLORS,
-  COUNTS,
+  COUNT_PRESETS,
+  DEFAULT_FACILITY_LABEL,
+  DEFAULT_ROOM_LABEL,
   DEFAULT_TITLE,
+  MAX_MONTHS,
   MAX_SLOTS,
+  REST_TEXTS,
   REST_TYPES,
   TEXT_COLORS,
   countRest,
@@ -24,6 +29,7 @@ import {
   holidayRuleActive,
   monthsOf,
   paint,
+  periodLabel,
   titleOf,
   type DayType,
   type OnHoliday,
@@ -37,8 +43,8 @@ import SheetPreview from './SheetPreview'
 import { loadSaved, parseSettings, saveLocal, toSearchParams } from './state'
 
 const TITLE = '休館日カレンダー作成'
-const SEO_TITLE = '休館日カレンダー作成｜定休日・祝日入りの月間予定表をExcelでA4横に印刷'
-const RELATED = ['work-calendar', 'venue-layout']
+const SEO_TITLE = '休館日カレンダー作成｜施設利用状況表を午前・午後・夜間つきでExcel出力（1か月1シート）'
+const RELATED = ['work-calendar', 'timetable', 'venue-layout']
 const YEARS = Array.from({ length: HOLIDAY_DATA_RANGE.to - 2020 + 1 }, (_, i) => 2020 + i)
 const KIND: Record<RestType, string> = { closed: '休館日', off: '休日', other: 'その他の休み' }
 
@@ -153,7 +159,7 @@ export default function FacilityCalendarPage() {
   usePageMeta({
     title: SEO_TITLE,
     description:
-      '定休日や祝日を設定するだけで、休館日入りの月間カレンダーを作成。第2・第4月曜などの指定、祝日と重なったときの振替、休みの日の文字と色の変更に対応。午前・午後・夜間の区分つきで、A4横1枚で印刷できるExcelを出力します。',
+      '施設利用状況表・月間予定表を、午前・午後・夜間などの時間帯枠つきで作成。定休日・祝日・年末年始の休館日を自動で入れ、祝日と重なったときの振替にも対応。最大24か月分を1か月1シートのExcelで出力し、A4縦・横1枚で印刷できます。',
   })
 
   const [searchParams, setSearchParams] = useSearchParams()
@@ -206,9 +212,7 @@ export default function FacilityCalendarPage() {
       const [mod, { buildFacilityCalendarXlsx }] = await Promise.all([import('exceljs'), import('./excel')])
       const ExcelJS = ((mod as unknown as { default?: typeof mod }).default ?? mod) as typeof mod
       const buf = await buildFacilityCalendarXlsx(ExcelJS, s)
-      const [ly, lm] = months[months.length - 1]
-      const period = `${s.year}年${s.month}月` + (months.length > 1 ? `-${ly}年${lm}月` : '')
-      const name = [titleOf(s), s.facility.trim(), s.room.trim(), period].filter(Boolean).join('_')
+      const name = [titleOf(s), s.facility.trim(), s.room.trim(), periodLabel(s)].filter(Boolean).join('_')
       downloadBlob(buf, `${name.replace(/[\\/:*?"<>|\s]+/g, '_')}.xlsx`, XLSX_MIME)
       setToast('Excelファイルを保存しました')
     } catch (e) {
@@ -231,21 +235,22 @@ export default function FacilityCalendarPage() {
 
   return (
     <div className="space-y-6 print:space-y-0">
-      {/* このページだけA4横で印刷する */}
-      <style>{'@media print { @page { size: A4 landscape; margin: 10mm; } }'}</style>
+      {/* このページだけ、選んだ向きのA4で印刷する */}
+      <style>{`@media print { @page { size: A4 ${s.orientation}; margin: 10mm; } }`}</style>
 
       <header className="print:hidden">
         <h1 className="text-2xl font-bold leading-tight">{TITLE}</h1>
         <ToolDates toolId="facility-calendar" />
         <p className="mt-2 text-sm text-slate-500">
-          定休日と祝日の扱いを決めると、休館日入りの月間カレンダーができます。休みの日の文字と色は自由に変更でき、A4横1枚で印刷できるExcelで保存できます。
+          午前・午後・夜間などの時間帯枠がある施設利用状況表（月間予定表）を作ります。定休日・祝日・年末年始の休館日が自動で入り、最大24か月分を1か月1シートのExcelで保存できます。
         </p>
       </header>
 
       <div className="grid gap-6 lg:grid-cols-[340px_1fr] print:hidden">
         <div className="min-w-0 space-y-4">
-          <Panel title="1. 年月と見出し">
-            <div className="grid grid-cols-3 gap-2">
+          <Panel title="1. 期間と見出し">
+            <p className="-mb-2 text-sm font-medium text-slate-600">開始年月</p>
+            <div className="grid grid-cols-2 gap-2">
               <Field label="年">
                 <select value={s.year} onChange={(e) => patch({ year: Number(e.target.value) })} className={`${input} px-1`}>
                   {(YEARS.includes(s.year) ? YEARS : [s.year, ...YEARS]).map((y) => (
@@ -264,28 +269,108 @@ export default function FacilityCalendarPage() {
                   ))}
                 </select>
               </Field>
-              <Field label="作る月数">
-                <select value={s.count} onChange={(e) => patch({ count: Number(e.target.value) })} className={`${input} px-1`}>
-                  {COUNTS.map((n) => (
-                    <option key={n} value={n}>
-                      {n}か月
+            </div>
+            <Field label={`終了年月（最大${MAX_MONTHS}か月）`}>
+              <select value={s.count} onChange={(e) => patch({ count: Number(e.target.value) })} className={input}>
+                {Array.from({ length: MAX_MONTHS }, (_, i) => {
+                  const n = s.year * 12 + s.month - 1 + i
+                  return (
+                    <option key={i} value={i + 1}>
+                      {Math.floor(n / 12)}年{(n % 12) + 1}月（{i + 1}か月分）
                     </option>
-                  ))}
-                </select>
-              </Field>
+                  )
+                })}
+              </select>
+            </Field>
+            <div className="grid grid-cols-3 gap-2" role="group" aria-label="期間のプリセット">
+              {COUNT_PRESETS.map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  aria-pressed={s.count === n}
+                  onClick={() => patch({ count: n })}
+                  className={`min-h-11 rounded-lg border px-2 text-sm font-medium ${s.count === n ? 'border-teal-600 bg-teal-600 text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-teal-400'}`}
+                >
+                  {n === 12 ? '1年間' : `${n}か月`}
+                </button>
+              ))}
             </div>
             <Field label="タイトル">
               <input type="text" value={s.title} maxLength={40} placeholder={DEFAULT_TITLE} onChange={(e) => patch({ title: e.target.value })} className={input} />
             </Field>
-            <Field label="館の名前（任意）">
-              <input type="text" value={s.facility} maxLength={40} placeholder="例：〇〇市民センター" onChange={(e) => patch({ facility: e.target.value })} className={input} />
-            </Field>
-            <Field label="施設・部屋の名前（任意）">
-              <input type="text" value={s.room} maxLength={40} placeholder="例：ホール" onChange={(e) => patch({ room: e.target.value })} className={input} />
-            </Field>
-            <Field label="作成者（任意・保存されません）">
-              <input type="text" value={s.author} maxLength={30} autoComplete="off" onChange={(e) => patch({ author: e.target.value })} className={input} />
-            </Field>
+            <div>
+              <span className="mb-1 block text-sm font-medium text-slate-600">見出し（左の言葉も変えられます・名前は任意）</span>
+              <div className="space-y-2">
+                <div className="grid grid-cols-[6rem_minmax(0,1fr)] gap-2">
+                  <input
+                    type="text"
+                    aria-label="1つ目の見出しの言葉"
+                    value={s.facilityLabel}
+                    maxLength={10}
+                    placeholder={DEFAULT_FACILITY_LABEL}
+                    onChange={(e) => patch({ facilityLabel: e.target.value })}
+                    className={`${input}`}
+                  />
+                  <input
+                    type="text"
+                    aria-label={`${s.facilityLabel.trim() || DEFAULT_FACILITY_LABEL}の名前`}
+                    value={s.facility}
+                    maxLength={40}
+                    placeholder="例：〇〇地域交流センター"
+                    onChange={(e) => patch({ facility: e.target.value })}
+                    className={input}
+                  />
+                </div>
+                <div className="grid grid-cols-[6rem_minmax(0,1fr)] gap-2">
+                  <input
+                    type="text"
+                    aria-label="2つ目の見出しの言葉"
+                    value={s.roomLabel}
+                    maxLength={10}
+                    placeholder={DEFAULT_ROOM_LABEL}
+                    onChange={(e) => patch({ roomLabel: e.target.value })}
+                    className={`${input}`}
+                  />
+                  <input
+                    type="text"
+                    aria-label={`${s.roomLabel.trim() || DEFAULT_ROOM_LABEL}の名前`}
+                    value={s.room}
+                    maxLength={40}
+                    placeholder="例：ホール"
+                    onChange={(e) => patch({ room: e.target.value })}
+                    className={input}
+                  />
+                </div>
+              </div>
+              <p className="mt-1 text-xs text-slate-500">例：「館」→「会場」、「施設」→「部屋」。名前が空欄の行は出力しません。</p>
+            </div>
+            <div>
+              <span className="mb-1 block text-sm font-medium text-slate-600">右上の担当者欄（任意・名前は保存されません）</span>
+              <div className="grid grid-cols-[7rem_minmax(0,1fr)] gap-2">
+                <select
+                  aria-label="担当者欄の見出し"
+                  value={s.authorLabel}
+                  onChange={(e) => patch({ authorLabel: e.target.value })}
+                  className={`${input} px-1`}
+                >
+                  {AUTHOR_LABELS.map((l) => (
+                    <option key={l} value={l}>
+                      {l}
+                    </option>
+                  ))}
+                </select>
+                <input
+                  type="text"
+                  aria-label="担当者の名前"
+                  value={s.author}
+                  maxLength={30}
+                  autoComplete="off"
+                  placeholder="空欄なら出しません"
+                  onChange={(e) => patch({ author: e.target.value })}
+                  className={input}
+                />
+              </div>
+            </div>
             <Segmented
               label="年の表し方"
               value={s.wareki ? 1 : 0}
@@ -309,10 +394,10 @@ export default function FacilityCalendarPage() {
             </Check>
           </Panel>
 
-          <Panel title="2. 1日の区分">
+          <Panel title="2. 時間帯の枠（午前・午後・夜間など）">
             <div className="space-y-2">
               {s.slots.map((x, i) => (
-                <div key={i} className="flex gap-2">
+                <div key={i} className="flex gap-1.5">
                   <input
                     type="text"
                     value={x}
@@ -321,6 +406,15 @@ export default function FacilityCalendarPage() {
                     onChange={(e) => patch({ slots: s.slots.map((v, k) => (k === i ? e.target.value : v)) })}
                     className={input}
                   />
+                  <button
+                    type="button"
+                    aria-label={`区分${i + 1}を上へ`}
+                    disabled={i === 0}
+                    onClick={() => patch({ slots: s.slots.map((v, k) => (k === i - 1 ? s.slots[i] : k === i ? s.slots[i - 1] : v)) })}
+                    className={`${subBtn} w-11 shrink-0 px-0`}
+                  >
+                    ↑
+                  </button>
                   <button
                     type="button"
                     aria-label={`区分${i + 1}を削除`}
@@ -395,7 +489,7 @@ export default function FacilityCalendarPage() {
             </div>
           </Panel>
 
-          <Panel title="4. 休みの日の表示">
+          <Panel title="4. 休みの日の表示と印刷">
             {REST_TYPES.map((t) => (
               <div key={t} className="space-y-2 border-b border-slate-100 pb-4">
                 <div className="flex items-end gap-2">
@@ -419,6 +513,19 @@ export default function FacilityCalendarPage() {
                     {s.styles[t].text}
                   </span>
                 </div>
+                <div className="flex flex-wrap gap-1.5" role="group" aria-label={`${KIND[t]}の文字の候補`}>
+                  {REST_TEXTS.map((x) => (
+                    <button
+                      key={x}
+                      type="button"
+                      aria-pressed={s.styles[t].text === x}
+                      onClick={() => patchStyle(t, { text: x })}
+                      className={`min-h-9 rounded-full border px-3 text-xs ${s.styles[t].text === x ? 'border-teal-600 bg-teal-50 font-bold text-teal-800' : 'border-slate-200 bg-white text-slate-600 hover:border-teal-400'}`}
+                    >
+                      {x}
+                    </button>
+                  ))}
+                </div>
                 <Swatches label={`${KIND[t]}の背景色`} colors={BG_COLORS} value={s.styles[t].bg} onChange={(v) => patchStyle(t, { bg: v })} />
                 <Swatches label={`${KIND[t]}の文字色`} colors={TEXT_COLORS} value={s.styles[t].color} onChange={(v) => patchStyle(t, { color: v })} letter />
               </div>
@@ -436,10 +543,25 @@ export default function FacilityCalendarPage() {
               <Check checked={s.showHolidayName} onChange={(v) => patch({ showHolidayName: v })}>
                 日付の横に祝日名を入れる
               </Check>
-              <Check checked={s.weekendColor} onChange={(v) => patch({ weekendColor: v })}>
-                日曜・祝日を赤、土曜を青の文字にする
-              </Check>
             </div>
+            <Segmented
+              label="カラーモード"
+              value={s.weekendColor ? 1 : 0}
+              options={[
+                { value: 0, label: 'モノクロ', sub: '白黒＋枠線' },
+                { value: 1, label: 'カラー', sub: '土日祝に色' },
+              ]}
+              onChange={(v) => patch({ weekendColor: v === 1 })}
+            />
+            <Segmented
+              label="印刷の向き（どちらもA4 1枚に収めます）"
+              value={s.orientation}
+              options={[
+                { value: 'landscape', label: 'A4 横' },
+                { value: 'portrait', label: 'A4 縦' },
+              ]}
+              onChange={(v) => patch({ orientation: v })}
+            />
           </Panel>
         </div>
 
@@ -477,18 +599,20 @@ export default function FacilityCalendarPage() {
           )}
 
           {months.length > 1 && (
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label="表示する月">
-              {months.map(([y, m], i) => (
-                <button
-                  key={`${y}-${m}`}
-                  type="button"
-                  aria-pressed={i === viewIndex}
-                  onClick={() => setView(i)}
-                  className={`min-h-11 rounded-lg border px-3 text-sm font-medium ${i === viewIndex ? 'border-teal-600 bg-teal-600 text-white' : 'border-slate-200 bg-white text-slate-700'}`}
-                >
-                  {y}年{m}月
-                </button>
-              ))}
+            <div className="flex items-center gap-2" role="group" aria-label="表示する月">
+              <button type="button" disabled={viewIndex === 0} onClick={() => setView(viewIndex - 1)} className={`${subBtn} shrink-0`}>
+                ＜ 前月
+              </button>
+              <select aria-label="表示する月" value={viewIndex} onChange={(e) => setView(Number(e.target.value))} className={`${input} text-center`}>
+                {months.map(([y, m], i) => (
+                  <option key={`${y}-${m}`} value={i}>
+                    {y}年{m}月（{i + 1}/{months.length}）
+                  </option>
+                ))}
+              </select>
+              <button type="button" disabled={viewIndex === months.length - 1} onClick={() => setView(viewIndex + 1)} className={`${subBtn} shrink-0`}>
+                次月 ＞
+              </button>
             </div>
           )}
 
@@ -535,7 +659,7 @@ export default function FacilityCalendarPage() {
             </button>
           </div>
           <p className="text-xs leading-relaxed text-slate-500">
-            Excelは1か月が1シートで、A4横1枚に収まる印刷設定が入っています。入力内容はサーバーに送信されません。設定はこの端末のブラウザに保存されますが、作成者の名前は保存しません。設定URLにも館・施設・作成者の名前は入りません。
+            Excelは1か月が1シートで、A4（{s.orientation === 'portrait' ? '縦' : '横'}）1枚に収まる印刷設定が入っています。入力内容はサーバーに送信されません。設定はこの端末のブラウザ（localStorage）に保存されますが、担当者の名前は保存しません。設定URLにも館・施設・担当者の名前は入りません。
           </p>
         </div>
       </div>

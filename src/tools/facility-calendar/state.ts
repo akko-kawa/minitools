@@ -2,7 +2,10 @@ import { isValidISO } from '../../lib/isoDate'
 import {
   ALL_WEEKS,
   BG_COLORS,
-  COUNTS,
+  AUTHOR_LABELS,
+  DEFAULT_FACILITY_LABEL,
+  DEFAULT_ROOM_LABEL,
+  MAX_MONTHS,
   MAX_SLOTS,
   REST_TYPES,
   TEXT_COLORS,
@@ -29,17 +32,21 @@ export function parseSettings(sp: URLSearchParams): Settings {
   const s = defaultSettings()
   s.year = int(sp.get('y'), 1970, 2100) ?? s.year
   s.month = int(sp.get('m'), 1, 12) ?? s.month
-  const n = int(sp.get('n'), 1, 12)
-  if (n && (COUNTS as readonly number[]).includes(n)) s.count = n
+  s.count = int(sp.get('n'), 1, MAX_MONTHS) ?? s.count
+  if (sp.get('or') === 'p') s.orientation = 'portrait'
+  const al = sp.get('al')
+  if (al && (AUTHOR_LABELS as readonly string[]).includes(al)) s.authorLabel = al
   if (sp.get('ws') === '1') s.weekStart = 1
   if (sp.get('wa') === '0') s.wareki = false
   if (sp.get('dt') === '0') s.showDate = false
   if (sp.get('tm') === 'merge') s.textMode = 'merge'
-  if (sp.get('wc') === '0') s.weekendColor = false
+  if (sp.get('wc') === '1') s.weekendColor = true
   if (sp.get('hn') === '0') s.showHolidayName = false
   s.title = (sp.get('t') ?? '').slice(0, 40)
   s.facility = (sp.get('f') ?? '').slice(0, 40)
   s.room = (sp.get('r') ?? '').slice(0, 40)
+  s.facilityLabel = (sp.get('fl') ?? s.facilityLabel).slice(0, 10)
+  s.roomLabel = (sp.get('rl') ?? s.roomLabel).slice(0, 10)
   const slots = sp.getAll('s').slice(0, MAX_SLOTS)
   if (slots.length) s.slots = slots.map((x) => x.slice(0, 10))
   // 曜日ルール：wk=日〜土を「.」区切り。各要素は 種類コード＋第n（例 .112345... = 月曜は毎週休館）
@@ -94,9 +101,14 @@ export function toSearchParams(s: Settings, forUrl: boolean): URLSearchParams {
   if (!s.wareki) sp.set('wa', '0')
   if (!s.showDate) sp.set('dt', '0')
   if (s.textMode === 'merge') sp.set('tm', 'merge')
-  if (!s.weekendColor) sp.set('wc', '0')
+  if (s.weekendColor) sp.set('wc', '1')
+  if (s.orientation === 'portrait') sp.set('or', 'p')
+  if (s.authorLabel !== AUTHOR_LABELS[0]) sp.set('al', s.authorLabel)
   if (!s.showHolidayName) sp.set('hn', '0')
   if (s.title.trim()) sp.set('t', s.title)
+  // 見出しの言葉（「館」「施設」など）は名前ではないので URL にも入れる
+  if (s.facilityLabel !== DEFAULT_FACILITY_LABEL) sp.set('fl', s.facilityLabel)
+  if (s.roomLabel !== DEFAULT_ROOM_LABEL) sp.set('rl', s.roomLabel)
   if (!forUrl) {
     if (s.facility.trim()) sp.set('f', s.facility)
     if (s.room.trim()) sp.set('r', s.room)
