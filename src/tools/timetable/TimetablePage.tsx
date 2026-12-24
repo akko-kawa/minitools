@@ -8,6 +8,7 @@ import { copyText } from '../../lib/exportSvgPng'
 import Guide from './Guide'
 import ToolDates from '../../components/ToolDates'
 import ToolSupplement from '../../components/ToolSupplement'
+import ToolScreenshots from '../../components/ToolScreenshots'
 import { MAX_ROWS, computeTimes, dateLabel, fmtDur, fmtTime, newRow, sanitize, targetDiff, timetableText, type Row, type Timetable } from './model'
 import RowCard, { type RowAction } from './RowCard'
 import { TEMPLATES } from './templates'
@@ -322,6 +323,8 @@ export default function TimetablePage() {
       <div className="print:hidden">
         <AdSlot slot="timetable-bottom" label="広告（ツール下部）" />
       </div>
+
+      <ToolScreenshots toolId="timetable" />
 
       <section className="space-y-3 print:hidden" aria-label="関連ツール">
         <h2 className="text-lg font-bold text-slate-800">あわせて使える関連ツール</h2>

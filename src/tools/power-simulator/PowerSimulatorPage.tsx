@@ -10,6 +10,7 @@ import { BatteryCard, DeviceCard } from './Cards'
 import Guide from './Guide'
 import ToolDates from '../../components/ToolDates'
 import ToolSupplement from '../../components/ToolSupplement'
+import ToolScreenshots from '../../components/ToolScreenshots'
 import {
   BATTERY_PRESETS,
   DEVICE_PRESETS,
@@ -407,6 +408,8 @@ export default function PowerSimulatorPage() {
       <div className="print:hidden">
         <AdSlot slot="power-simulator-bottom" label="広告（ツール下部）" />
       </div>
+
+      <ToolScreenshots toolId="power-simulator" />
 
       <section className="space-y-3 print:hidden" aria-label="関連ツール">
         <h2 className="text-lg font-bold text-slate-800">ほかの便利ツール</h2>

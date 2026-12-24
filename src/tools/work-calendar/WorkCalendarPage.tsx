@@ -24,6 +24,7 @@ import {
 import Guide from './Guide'
 import ToolDates from '../../components/ToolDates'
 import ToolSupplement from '../../components/ToolSupplement'
+import ToolScreenshots from '../../components/ToolScreenshots'
 import SheetPreview from './SheetPreview'
 import { loadSaved, parseSettings, saveLocal, toSearchParams } from './state'
 
@@ -365,6 +366,8 @@ export default function WorkCalendarPage() {
       <div className="print:hidden">
         <AdSlot slot="work-calendar-bottom" label="広告（ツール下部）" />
       </div>
+
+      <ToolScreenshots toolId="work-calendar" />
 
       <section className="space-y-3 print:hidden" aria-label="関連ツール">
         <h2 className="text-lg font-bold text-slate-800">あわせて使える関連ツール</h2>

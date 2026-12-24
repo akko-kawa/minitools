@@ -10,6 +10,7 @@ import { copyText } from '../../lib/exportSvgPng'
 import Guide from './Guide'
 import ToolDates from '../../components/ToolDates'
 import ToolSupplement from '../../components/ToolSupplement'
+import ToolScreenshots from '../../components/ToolScreenshots'
 import ItemRow, { type RowAction } from './ItemRow'
 import {
   LIMIT_PRESETS,
@@ -531,6 +532,8 @@ export default function PackingWeightPage() {
       <div className="print:hidden">
         <AdSlot slot="packing-weight-bottom" label="広告（ツール下部）" />
       </div>
+
+      <ToolScreenshots toolId="packing-weight" />
 
       <section className="space-y-3 print:hidden" aria-label="関連ツール">
         <h2 className="text-lg font-bold text-slate-800">あわせて使える関連ツール</h2>

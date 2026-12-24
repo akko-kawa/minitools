@@ -26,6 +26,7 @@ import CustomPeriodsEditor from './CustomPeriodsEditor'
 import Guide from './Guide'
 import ToolDates from '../../components/ToolDates'
 import ToolSupplement from '../../components/ToolSupplement'
+import ToolScreenshots from '../../components/ToolScreenshots'
 import MiniCalendar, { CalendarLegend, monthsToShow } from './MiniCalendar'
 import { TAB_OPTIONS, defaultForm, parseForm, toSearchParams, type Direction, type FormState } from './state'
 
@@ -459,6 +460,8 @@ export default function BusinessDaysPage() {
       </div>
 
       <AdSlot slot="business-days-bottom" label="広告（ツール下部）" />
+
+      <ToolScreenshots toolId="business-days" />
 
       <section className="space-y-3 print:hidden" aria-label="関連ツール">
         <h2 className="text-lg font-bold text-slate-800">あわせて使える関連ツール</h2>

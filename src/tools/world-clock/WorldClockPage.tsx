@@ -9,6 +9,7 @@ import CityCard from './CityCard'
 import Guide from './Guide'
 import ToolDates from '../../components/ToolDates'
 import ToolSupplement from '../../components/ToolSupplement'
+import ToolScreenshots from '../../components/ToolScreenshots'
 import { WEEK_JA, fullLabel, hm, isDaytime, utcLabel, offsetMinutes, ymd, zonedParts, zonedToUtc } from './tz'
 import { CITIES, DEFAULT_IDS, HOME, HOME_ID, MAX_CITIES, REGIONS, cityById, searchCities, type City } from './zones'
 
@@ -363,6 +364,8 @@ export default function WorldClockPage() {
       </section>
 
       <AdSlot slot="world-clock-bottom" label="広告（ツール下部）" />
+
+      <ToolScreenshots toolId="world-clock" />
 
       <section className="space-y-3" aria-label="関連ツール">
         <h2 className="text-lg font-bold text-slate-800">あわせて使える関連ツール</h2>

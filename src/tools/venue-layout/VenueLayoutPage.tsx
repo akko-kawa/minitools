@@ -11,6 +11,7 @@ import { capacitySummary, computeLayout } from './calc'
 import Guide from './Guide'
 import ToolDates from '../../components/ToolDates'
 import ToolSupplement from '../../components/ToolSupplement'
+import ToolScreenshots from '../../components/ToolScreenshots'
 import LayoutDiagram from './LayoutDiagram'
 import {
   DEFAULT_FORM,
@@ -290,6 +291,8 @@ export default function VenueLayoutPage() {
       </div>
 
       <AdSlot slot="venue-layout-bottom" label="広告（ツール下部）" />
+
+      <ToolScreenshots toolId="venue-layout" />
 
       <section className="space-y-3 print:hidden" aria-label="関連ツール">
         <h2 className="text-lg font-bold text-slate-800">あわせて使える関連ツール</h2>

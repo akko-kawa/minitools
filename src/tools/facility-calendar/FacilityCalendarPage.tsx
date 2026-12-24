@@ -4,6 +4,7 @@ import AdSlot from '../../components/AdSlot'
 import ToolCard from '../../components/ToolCard'
 import ToolDates from '../../components/ToolDates'
 import ToolSupplement from '../../components/ToolSupplement'
+import ToolScreenshots from '../../components/ToolScreenshots'
 import Segmented from '../../components/ui/Segmented'
 import { tools } from '../../data/tools'
 import { usePageMeta } from '../../hooks/usePageMeta'
@@ -684,6 +685,8 @@ export default function FacilityCalendarPage() {
       <div className="print:hidden">
         <AdSlot slot="facility-calendar-bottom" label="広告（ツール下部）" />
       </div>
+
+      <ToolScreenshots toolId="facility-calendar" />
 
       <section className="space-y-3 print:hidden" aria-label="関連ツール">
         <h2 className="text-lg font-bold text-slate-800">あわせて使える関連ツール</h2>

@@ -10,6 +10,7 @@ import BulkTab from './BulkTab'
 import Guide from './Guide'
 import ToolDates from '../../components/ToolDates'
 import ToolSupplement from '../../components/ToolSupplement'
+import ToolScreenshots from '../../components/ToolScreenshots'
 import PersonalTab from './PersonalTab'
 import TableTab from './TableTab'
 
@@ -78,6 +79,8 @@ export default function WarekiAgePage() {
       </div>
 
       <AdSlot slot="wareki-age-bottom" label="広告（ツール下部）" />
+
+      <ToolScreenshots toolId="wareki-age" />
 
       <section className="space-y-3 print:hidden" aria-label="関連ツール">
         <h2 className="text-lg font-bold text-slate-800">あわせて使える関連ツール</h2>
